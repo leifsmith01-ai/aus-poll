@@ -295,7 +295,8 @@ def reveal_filter(parcels: dict, seat: str, frac: float, seed: str, lag: float =
 # ── Seat assembly ─────────────────────────────────────────────────────────────
 
 def build_seat(vc_html: str, tcp_html: str | None, url: str = "", *, now_iso: str,
-               reveal: float | None = None, seed: str = "2026") -> dict | None:
+               reveal: float | None = None, seed: str = "2026",
+               district_html: str | None = None) -> dict | None:
     table = parse_results_table(vc_html)
     if not table:
         return None
@@ -352,6 +353,8 @@ def build_seat(vc_html: str, tcp_html: str | None, url: str = "", *, now_iso: st
     if tcp_html:
         tcp, tcp_state = build_tcp(tcp_html, by_name, parcels, cand_ix, exp_total, formal, total,
                                    name=name, reveal=reveal, seed=seed)
+    if tcp is None and district_html and reveal is None:
+        tcp, tcp_state = summary_tcp(district_html, by_name, exp_total, formal, total)
 
     elected = None
     if summary["elected"] and reveal is None:
@@ -382,6 +385,50 @@ def build_seat(vc_html: str, tcp_html: str | None, url: str = "", *, now_iso: st
 
 def _norm_name(n: str) -> str:
     return re.sub(r"[^a-z]", "", (n or "").lower())
+
+
+def summary_tcp(district_html, fp_by_name, exp_total, formal, total):
+    """2CP totals from the district page's own summary table (columns Party | Candidate |
+    Preferred votes | % preferred votes). Election night 2026: the VEC's 2CP-by-voting-
+    centre pages broke ("There's currently an issue with our 2-candidate-preferred
+    results by voting centre page") while this table kept updating. No booth detail,
+    so no observed preference flow."""
+    p = _TableParser()
+    p.feed(district_html)
+    for rows in p.tables:
+        if not rows:
+            continue
+        head = [" ".join(_clean(c)).lower() for c in rows[0]]
+        if not any("preferred votes" in h for h in head) or "candidate" not in head:
+            continue
+        ci = head.index("candidate")
+        vi = next(k for k, h in enumerate(head) if h.startswith("preferred votes"))
+        found = []
+        for r in rows[1:]:
+            cells = [" ".join(_clean(c)) for c in r]
+            if len(cells) <= max(ci, vi):
+                continue
+            hit = fp_by_name.get(_norm_name(cells[ci]))
+            v = _num(cells[vi])
+            if hit is None or v is None:
+                return None, "none"
+            found.append((hit[1]["party"], hit[1]["name"], v))
+        if len(found) != 2 or len({f[0] for f in found}) != 2:
+            return None, "none"
+        tot = sum(v for _, _, v in found)
+        if tot <= 0:
+            return None, "none"
+        return {
+            "pair": [f[0] for f in found],
+            "names": {f[0]: f[1] for f in found},
+            "votes": {f[0]: f[2] for f in found},
+            "pct": {f[0]: round(100.0 * f[2] / tot, 2) for f in found},
+            "countedPct": (min(100.0, round(100.0 * tot / (exp_total * (formal / total if total else 1)), 2))
+                           if exp_total else 0.0),
+            "source": "district-summary",
+        }, "published"
+    text = " ".join(page_text_lines(district_html)).lower()
+    return None, ("withheld" if "withheld" in text else "none")
 
 
 def build_tcp(tcp_html, fp_by_name, fp_parcels, fp_cand_ix, exp_total, formal, total,
@@ -477,14 +524,23 @@ def _session():
     return s
 
 
+# Election night showed the VEC site under load: pages taking 60s+ to time out and
+# intermittent 404s. A slow pass must not hold the feed back, so requests are short
+# and each pass has a time budget (see collect()).
+FETCH_TIMEOUT = 20
+DEADLINE = [None]          # monotonic time after which no new page requests start
+
+
 def fetch(session, url: str, tries: int = 3, missing_ok: bool = True) -> str | None:
     """GET a page. `missing_ok` is for addresses that may genuinely not exist yet
     (the results index before 6pm): a 404 returns None at once. For pages we were
     linked to, a 404 is treated as transient and retried — the VEC site has been
     seen intermittently failing pages for GitHub's servers that load fine otherwise."""
     for attempt in range(tries):
+        if DEADLINE[0] is not None and time.monotonic() > DEADLINE[0]:
+            return None                                # out of time for this pass
         try:
-            r = session.get(url, timeout=30)
+            r = session.get(url, timeout=FETCH_TIMEOUT)
             if r.status_code == 404 and missing_ok:
                 return None
             r.raise_for_status()
@@ -493,7 +549,7 @@ def fetch(session, url: str, tries: int = 3, missing_ok: bool = True) -> str | N
             if attempt == tries - 1:
                 print(f"WARN fetch failed {url}: {exc}", file=sys.stderr)
                 return None
-            time.sleep(2 * (attempt + 1))
+            time.sleep(1 + attempt)
     return None
 
 
@@ -571,20 +627,24 @@ def find_subpages(session, url: str) -> dict:
     return sub
 
 
-def grab(session, urls: dict, url: str) -> tuple[str | None, str | None]:
-    """Fetch one district's two booth pages -> (vc_html, tcp_html). vc_html is None
-    when the district could not be loaded (it then keeps its previous figures)."""
+def grab(session, urls: dict, url: str) -> tuple:
+    """Fetch one district -> (vc_html, tcp_html, district_html). vc_html is None when
+    the district could not be loaded (it then keeps its previous figures). The 2CP
+    totals come from the district page; the 2CP booth page is only a fallback."""
     sub = urls.get(url) or {}
     if not sub.get("vc"):
         sub = urls[url] = find_subpages(session, url)
         if not sub.get("vc"):
-            return None, None
+            return None, None, None
     vc = fetch(session, sub["vc"], missing_ok=False)
     if vc and parse_results_table(vc) is None:
         print(f"WARN no results table on {sub['vc']}", file=sys.stderr)
         vc = None
-    tc = fetch(session, sub["tcp"], missing_ok=False) if vc and sub.get("tcp") else None
-    return vc, tc
+    dist = fetch(session, url, tries=2, missing_ok=False) if vc else None
+    tc = None
+    if vc and sub.get("tcp") and not (dist and "preferred votes" in dist.lower()):
+        tc = fetch(session, sub["tcp"], tries=1, missing_ok=False)
+    return vc, tc, dist
 
 
 def collect(args) -> list[tuple[str, str, str | None]]:
@@ -595,13 +655,16 @@ def collect(args) -> list[tuple[str, str, str | None]]:
         out = []
         for url, sub in urls.items():
             slug = url.rstrip("/").split("/")[-1]
-            vc, tc = d / f"{slug}.vc.html", d / f"{slug}.2cp.html"
+            vc, tc, ds = d / f"{slug}.vc.html", d / f"{slug}.2cp.html", d / f"{slug}.district.html"
             if vc.exists():
                 out.append((url, vc.read_text(encoding="utf-8"),
-                            tc.read_text(encoding="utf-8") if tc.exists() else None))
+                            tc.read_text(encoding="utf-8") if tc.exists() else None,
+                            ds.read_text(encoding="utf-8") if ds.exists() else None))
         return out
 
     session = _session()
+    if getattr(args, "budget", None):
+        DEADLINE[0] = time.monotonic() + args.budget
     cache_path = Path(args.cache) if args.cache else None
     urls = json.loads(cache_path.read_text()) if cache_path and cache_path.exists() else {}
     if not urls:
@@ -623,12 +686,14 @@ def collect(args) -> list[tuple[str, str, str | None]]:
     if failed:
         print(f"retrying {len(failed)} district(s) one at a time", file=sys.stderr)
         for u in failed:
+            if DEADLINE[0] is not None and time.monotonic() > DEADLINE[0]:
+                break
             time.sleep(1.5)
             results[u] = grab(session, urls, u)
     if cache_path:
         cache_path.write_text(json.dumps(urls, indent=1))
-    got = [(u, vc, tc) for u, (vc, tc) in results.items() if vc]
-    lost = sorted(u.rstrip("/").split("/")[-1] for u, (vc, _) in results.items() if not vc)
+    got = [(u, vc, tc, dist) for u, (vc, tc, dist) in results.items() if vc]
+    lost = sorted(u.rstrip("/").split("/")[-1] for u, (vc, _, _) in results.items() if not vc)
     print(f"loaded {len(got)}/{len(urls)} districts" + (f"; failed: {lost}" if lost else ""),
           file=sys.stderr)
 
@@ -636,12 +701,31 @@ def collect(args) -> list[tuple[str, str, str | None]]:
         d = Path(args.save_html)
         d.mkdir(parents=True, exist_ok=True)
         (d / "urls.json").write_text(json.dumps(urls, indent=1))
-        for url, vc, tc in got:
+        for url, vc, tc, dist in got:
             slug = url.rstrip("/").split("/")[-1]
             (d / f"{slug}.vc.html").write_text(vc, encoding="utf-8")
+            if dist:
+                (d / f"{slug}.district.html").write_text(dist, encoding="utf-8")
             if tc:
                 (d / f"{slug}.2cp.html").write_text(tc, encoding="utf-8")
     return got
+
+
+def keep_previous_tcp(seats: list, args) -> list:
+    """A seat whose 2CP page failed to load this pass keeps its last good 2CP rather
+    than losing it (which would flip its projection back to first preferences)."""
+    prev_path = Path(args.previous) if args.previous else None
+    if args.reveal is not None or not prev_path or not prev_path.exists():
+        return seats
+    try:
+        prev = {s["seatId"]: s for s in json.loads(prev_path.read_text()).get("seats", [])}
+    except (OSError, ValueError):
+        return seats
+    for s in seats:
+        old = prev.get(s["seatId"]) if s else None
+        if s and s.get("tcp") is None and s.get("tcpState") != "withheld" and old and old.get("tcp"):
+            s["tcp"], s["tcpState"] = old["tcp"], old.get("tcpState", "published")
+    return seats
 
 
 def carry_forward(seats: list, args) -> list:
@@ -669,6 +753,9 @@ def main() -> int:
     ap.add_argument("--save-html", help="also save the fetched pages here")
     ap.add_argument("--cache", help="JSON file caching the discovered page URLs between runs")
     ap.add_argument("--workers", type=int, default=3, help="parallel requests (keep small)")
+    ap.add_argument("--budget", type=float, default=0,
+                    help="seconds a pass may spend fetching; pages not reached keep their "
+                         "previous figures (0 = no limit)")
     ap.add_argument("--rehearsal", action="store_true",
                     help="label the output as test data (e.g. replaying 2022 pages)")
     ap.add_argument("--reveal", type=float,
@@ -690,11 +777,13 @@ def main() -> int:
     now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
     pages = collect(args)
     seats = []
-    for url, vc, tc in pages:
-        seat = build_seat(vc, tc, url, now_iso=now_iso, reveal=args.reveal, seed=args.seed)
+    for url, vc, tc, dist in pages:
+        seat = build_seat(vc, tc, url, now_iso=now_iso, reveal=args.reveal, seed=args.seed,
+                          district_html=dist)
         if seat is None:
             print(f"WARN could not read the results table for {url}", file=sys.stderr)
         seats.append(seat)
+    seats = keep_previous_tcp(seats, args)
     seats = carry_forward(seats, args)
     feed = assemble(seats, now_iso=now_iso, rehearsal=args.rehearsal, source="vec-website")
 

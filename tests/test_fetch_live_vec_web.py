@@ -321,3 +321,42 @@ def test_successful_candidate_label_marks_a_declared_seat():
     declared = waiting.replace("<p>The successful candidate's name will display here when we know the result for Bass District.</p>",
                                "<p>HALSTEAD, Rochelle</p>")
     assert web.parse_summary(declared)["elected"] == "HALSTEAD, Rochelle"
+
+
+def test_failed_2cp_page_keeps_the_previous_2cp(tmp_path):
+    import json
+    from types import SimpleNamespace
+    prev = web.assemble([seat("bass-2022")], now_iso=NOW, rehearsal=False, source="vec-website")
+    path = tmp_path / "prev.json"
+    path.write_text(json.dumps(prev))
+    now = web.build_seat(page("bass-2022.vc.html"), None, now_iso=NOW)      # 2CP page failed
+    assert now["tcp"] is None
+    kept = web.keep_previous_tcp([now], SimpleNamespace(previous=str(path), reveal=None))[0]
+    assert kept["tcp"]["pair"] == ["ALP", "LP"] and kept["tcpState"] == "published"
+
+
+def test_pass_stops_requesting_pages_after_its_budget(monkeypatch):
+    calls = []
+    monkeypatch.setattr(web, "DEADLINE", [web.time.monotonic() - 1])        # already out of time
+    class S:
+        def get(self, url, timeout=0):
+            calls.append(url)
+    assert web.fetch(S(), "https://example.invalid/x", missing_ok=False) is None
+    assert calls == []
+
+
+def test_2cp_totals_from_the_district_page_summary_table():
+    """Election night 2026: the VEC's 2CP-by-voting-centre pages broke, but each district
+    page kept a summary table (Party | Candidate | Preferred votes | %)."""
+    s = seat("bass-2022")
+    by_name = {web._norm_name(r["name"]): (0, r) for r in s["fp"]}
+    page_html = ('<div id="main"><table><tr><th>Party</th><th>Candidate</th><th>Preferred votes</th>'
+                 '<th>% preferred votes</th></tr>'
+                 '<tr><td>Australian Labor Party</td><td>CRUGNALE, Jordan</td><td>6,653</td><td>43.65%</td></tr>'
+                 '<tr><td>Liberal</td><td>BROWN, Aaron</td><td>8,589</td><td>56.35%</td></tr></table></div>')
+    tcp, state = web.summary_tcp(page_html, by_name, 44000, 41404, 44539)
+    assert state == "published" and tcp["pair"] == ["ALP", "LP"]
+    assert tcp["votes"] == {"ALP": 6653, "LP": 8589} and "flow" not in tcp
+    # Used by build_seat when the 2CP booth page failed.
+    seat2 = web.build_seat(page("bass-2022.vc.html"), None, now_iso=NOW, district_html=page_html)
+    assert seat2["tcp"]["votes"]["LP"] == 8589
