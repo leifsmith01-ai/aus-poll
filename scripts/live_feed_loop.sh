@@ -99,7 +99,7 @@ while :; do
   case "$MODE" in
     website)
       cmd=(python3 scripts/fetch_live_vec_web.py --index "$RESULTS_URL"
-           --cache work/urls.json --previous work/last-good.json --out "$out") ;;
+           --cache work/urls.json --previous work/last-good.json --budget 240 --out "$out") ;;
     rehearsal-2022)
       if [ ! -f work/html22/urls.json ]; then
         python3 scripts/fetch_live_vec_web.py \
