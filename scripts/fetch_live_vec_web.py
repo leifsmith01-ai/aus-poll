@@ -630,7 +630,8 @@ def find_subpages(session, url: str) -> dict:
 def grab(session, urls: dict, url: str) -> tuple:
     """Fetch one district -> (vc_html, tcp_html, district_html). vc_html is None when
     the district could not be loaded (it then keeps its previous figures). The 2CP
-    totals come from the district page; the 2CP booth page is only a fallback."""
+    booth page is preferred (it gives booth-level preference flows); the 2CP totals
+    on the district page are the fallback when that page fails or is withheld."""
     sub = urls.get(url) or {}
     if not sub.get("vc"):
         sub = urls[url] = find_subpages(session, url)
@@ -642,8 +643,8 @@ def grab(session, urls: dict, url: str) -> tuple:
         vc = None
     dist = fetch(session, url, tries=2, missing_ok=False) if vc else None
     tc = None
-    if vc and sub.get("tcp") and not (dist and "preferred votes" in dist.lower()):
-        tc = fetch(session, sub["tcp"], tries=1, missing_ok=False)
+    if vc and sub.get("tcp"):
+        tc = fetch(session, sub["tcp"], tries=2, missing_ok=False)
     return vc, tc, dist
 
 
