@@ -97,6 +97,7 @@ export function validateFeed(json) {
       region: s.region || null,
       countedPct: clampPct(s.countedPct),
       expectedTotal: s.expectedTotal ?? null,
+      votesCounted: s.votesCounted ?? null,   // first-preference ballots counted (formal + informal)
       enrolment: s.enrolment ?? null,
       lastUpdated: s.lastUpdated || meta.asAt || null,
       fp: normalizeFp(s.fp),
