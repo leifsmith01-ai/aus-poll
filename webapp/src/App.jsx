@@ -2,7 +2,7 @@
 // Tabs: Overview · Seats · Polls · Model
 // All data, config and logic inlined — no external local imports.
 
-import { useState, useEffect, useMemo, useRef } from "react";
+import { Fragment, useState, useEffect, useMemo, useRef } from "react";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid,
   Tooltip, Legend, ReferenceLine, ResponsiveContainer,
@@ -25,7 +25,7 @@ import SA_STATE_POLLS from "./data/sa_polls.json";
 import VIC_STATE_POLLS from "./data/vic_polls.json";
 import * as STATE_SEAT_FP from "./data/state_seat_fp.js";
 import { useLiveResults } from "./live/useLiveResults.js";
-import { projectSeats, observedSwing } from "./live/project.js";
+import { projectSeats, observedSwing, statewide2pp, CALL_NEED, MAX_TURNOUT } from "./live/project.js";
 import { slugify as liveSlug } from "./live/contract.js";
 import { computeLiveConfidence, withCallStatus, PROJECT_P } from "./live/confidence.js";
 import { seatEvents } from "./live/events.js";
@@ -5368,13 +5368,147 @@ function LiveWatchPanel({ seats, log, onPick }) {
   );
 }
 
+// ─── Live: one seat's detail (expands under its table row) ────────────────────
+const LIVE_CFG_GROUP = (party) => LIVE_CONFIG.active.cfg.groupOf(party);
+const LIVE_GROUP_LABEL = { alp: "Labor", coalition: "Coalition", greens: "Greens", one_nation: "One Nation", ind: "Independents", other: "Others" };
+const fmtN = (n) => (n == null || !isFinite(n) ? "—" : Math.round(n).toLocaleString("en-AU"));
+
+function overturnText(s) {
+  const o = s.overturn;
+  if (s.calledBy === "vec") return `Declared by the VEC${s.elected ? ` for ${String(s.elected).split("#")[0]}` : ""}.`;
+  if (!o) return null;
+  const who = String(o.trailer).split("#")[0];
+  if (o.remaining <= 0 || o.needShare > 1) return `${who} cannot catch up: the lead (${fmtN(o.lead)}) is larger than any votes left to count.`;
+  return `${who} would need ${Math.round(o.needShare * 100)}% of the roughly ${fmtN(o.remaining)} votes still to count to catch up` +
+    (s.calledBy === "count" ? ` — so the seat is called (we call at ${Math.round(CALL_NEED * 100)}% or more).` : ".");
+}
+
+function LiveSeatDetail({ s }) {
+  const sect = { display: "grid", gap: 6, alignContent: "start", minWidth: 0 };
+  const h = { fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", color: "var(--text-3)" };
+  const kv = (k, v) => (
+    <div style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 12 }}>
+      <span style={{ color: "var(--text-3)" }}>{k}</span><span style={{ fontVariantNumeric: "tabular-nums", textAlign: "right" }}>{v}</span>
+    </div>
+  );
+  const color = (party) => (GROUP_CONFIG[LIVE_CFG_GROUP(party)] || { color: "#64748B" }).color;
+  const fp = (s.fp || []).filter((r) => r.votes > 0 || s.status === "not_started");
+  const formal = (s.fp || []).reduce((a, r) => a + (r.votes || 0), 0);
+  const maxTotal = s.enrolment ? Math.round(s.enrolment * MAX_TURNOUT) : null;
+
+  // Party-group comparison with 2022, in the same booths (booth-matched) where available.
+  const m = s.matched;
+  const groupRows = m && m.formal > 0 ? Object.keys(LIVE_GROUP_LABEL).map((g) => {
+    const now = (100 * (m.now?.[g] || 0)) / m.formal;
+    const then = (100 * (m.then?.[g] || 0)) / m.formal;
+    const base = m.base?.[g] || 0;
+    return { g, now, swing: now - then, base };
+  }).filter((r) => r.now > 0 || r.base > 0) : [];
+
+  // Preference split: exact from booth-level flows when the VEC provides them, otherwise an
+  // approximation from the seat totals (2CP count vs first preferences, scaled to the same
+  // number of formal votes).
+  const t = s.tcp;
+  let split = null;
+  if (t?.pair?.length === 2 && t.votes) {
+    const [a, b] = t.pair;
+    if (t.flow && t.flow.formal > 0) {
+      const ga = (t.flow.tcp[a] || 0) - (t.flow.fp[a] || 0), gb = (t.flow.tcp[b] || 0) - (t.flow.fp[b] || 0);
+      if (ga + gb > 0) split = { a, b, sa: ga / (ga + gb), exact: true };
+    } else if (formal > 0) {
+      const tt = (t.votes[a] || 0) + (t.votes[b] || 0);
+      const fa = (s.fp.find((r) => r.party === a)?.votes || 0), fb = (s.fp.find((r) => r.party === b)?.votes || 0);
+      const scale = tt / formal;
+      const ga = (t.votes[a] || 0) - fa * scale, gb = (t.votes[b] || 0) - fb * scale;
+      if (tt > 0 && ga + gb > tt * 0.03) split = { a, b, sa: Math.min(1, Math.max(0, ga / (ga + gb))), exact: false };
+    }
+  }
+  const p = (x) => String(x).split("#")[0];
+  const ot = overturnText(s);
+
+  return (
+    <div style={{ display: "grid", gap: 16, padding: "12px 4px 14px", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
+      <div style={sect}>
+        <div style={h}>The count</div>
+        {kv("Enrolled", fmtN(s.enrolment))}
+        {kv("Votes counted (first preferences)", `${fmtN(s.votesCounted ?? formal)}${maxTotal ? ` · ${s.countedPct.toFixed(0)}% of expected` : ""}`)}
+        {kv("Formal votes counted", fmtN(formal))}
+        {kv("Two-candidate votes counted", t ? `${fmtN((t.votes?.[t.pair[0]] || 0) + (t.votes?.[t.pair[1]] || 0))}${t.countedPct != null ? ` · ${Number(t.countedPct).toFixed(0)}%` : ""}` : "not yet")}
+        {s.boothsExpected ? kv("Voting places reported", `${s.boothsReturned ?? 0} of ${s.boothsExpected}`) : null}
+        {kv("Last updated", fmtTime(s.lastUpdated))}
+        {ot && <div style={{ fontSize: 12, color: "var(--text-2)", marginTop: 4 }}>{ot}</div>}
+      </div>
+
+      <div style={sect}>
+        <div style={h}>Primary votes</div>
+        {fp.length ? fp.map((r) => (
+          <div key={r.party + r.name} style={{ display: "grid", gridTemplateColumns: "10px minmax(0,1fr) auto auto", gap: 8, alignItems: "center", fontSize: 12 }}>
+            <span style={{ width: 9, height: 9, borderRadius: 2, background: color(r.party) }} />
+            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              <b>{p(r.party)}</b> {r.name}
+            </span>
+            <span style={{ fontVariantNumeric: "tabular-nums", color: "var(--text-3)" }}>{fmtN(r.votes)}</span>
+            <span style={{ fontVariantNumeric: "tabular-nums", fontWeight: 600, minWidth: 44, textAlign: "right" }}>{r.pct == null ? "—" : `${r.pct.toFixed(1)}%`}</span>
+          </div>
+        )) : <div style={{ fontSize: 12, color: "var(--text-3)" }}>No votes counted yet.</div>}
+        {groupRows.length > 0 && (
+          <div style={{ marginTop: 6, display: "grid", gap: 3 }}>
+            <div style={{ fontSize: 11, color: "var(--text-3)" }}>By party, against 2022 in the same voting places ({m.parcels} matched):</div>
+            {groupRows.map((r) => (
+              <div key={r.g} style={{ display: "flex", justifyContent: "space-between", fontSize: 12, fontVariantNumeric: "tabular-nums" }}>
+                <span>{LIVE_GROUP_LABEL[r.g]}</span>
+                <span>{r.now.toFixed(1)}% <span style={{ color: r.swing >= 0 ? "#16A34A" : "#DC2626" }}>({r.swing >= 0 ? "+" : "−"}{Math.abs(r.swing).toFixed(1)})</span>
+                  <span style={{ color: "var(--text-3)" }}> · 2022 {r.base.toFixed(1)}%</span></span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div style={sect}>
+        <div style={h}>Two-candidate preferred</div>
+        {t?.pair?.length === 2 && t.votes ? (
+          <>
+            {t.pair.map((party) => (
+              <div key={party} style={{ display: "grid", gridTemplateColumns: "10px minmax(0,1fr) auto auto", gap: 8, alignItems: "center", fontSize: 12 }}>
+                <span style={{ width: 9, height: 9, borderRadius: 2, background: color(party) }} />
+                <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}><b>{p(party)}</b> {t.names?.[party] || ""}</span>
+                <span style={{ fontVariantNumeric: "tabular-nums", color: "var(--text-3)" }}>{fmtN(t.votes[party])}</span>
+                <span style={{ fontVariantNumeric: "tabular-nums", fontWeight: 600, minWidth: 44, textAlign: "right" }}>{Number(t.pct?.[party] ?? 0).toFixed(1)}%</span>
+              </div>
+            ))}
+            {kv("Projected final", `${p(s.winnerParty)} ${s.leaderPct.toFixed(1)}%`)}
+            {split && (
+              <div style={{ fontSize: 12, color: "var(--text-2)", marginTop: 4 }}>
+                Preferences from other candidates{split.exact ? "" : " (approx.)"}:{" "}
+                <b>{Math.round(split.sa * 100)}%</b> to {p(split.a)}, <b>{Math.round((1 - split.sa) * 100)}%</b> to {p(split.b)}.
+              </div>
+            )}
+            <div style={{ fontSize: 11, color: "var(--text-3)" }}>
+              {t.flow ? "Preference split measured in voting places where both counts are in."
+                : t.source === "district-summary" ? "Totals from the VEC's district page; the split is estimated from seat totals."
+                : "Split estimated from seat totals."}
+            </div>
+          </>
+        ) : s.tcpState === "withheld" ? (
+          <div style={{ fontSize: 12, color: "var(--text-3)" }}>The VEC is withholding this seat's two-candidate count while it confirms the final two.</div>
+        ) : (
+          <div style={{ fontSize: 12, color: "var(--text-3)" }}>
+            No two-candidate count yet.{s.basis === "fp" ? " Estimated from first preferences with assumed flows (Greens 80% to Labor, One Nation 30%, others 50%)." : ""}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // ─── Live: seat table with filters and sorting ────────────────────────────────
 const LIVE_TABLE_SORTS = [
   ["close", "Closest margin"], ["call", "Nearest to a call"], ["unc", "Least certain"],
   ["counted", "Most counted"], ["swing", "Biggest swing"], ["name", "A to Z"],
 ];
 
-function LiveSeatTable({ seats, pollModel, meta, focusId, filter, setFilter }) {
+function LiveSeatTable({ seats, pollModel, meta, focusId, filter, setFilter, expandedId, setExpandedId }) {
   const [sort, setSort] = useState("close");
   const differs = (s) => {
     const pm = pollModel?.seats?.[s.seatId];
@@ -5424,7 +5558,7 @@ function LiveSeatTable({ seats, pollModel, meta, focusId, filter, setFilter }) {
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, minWidth: 760 }}>
           <thead>
             <tr>
-              {["Seat", "Counted", "Leader", "Margin", "Swing", "Certainty", "Call at", ...(pollModel ? ["Polls model"] : []), "Status"]
+              {["Seat", "Counted", "Leader", "Margin", "Swing", "Certainty", "To overturn", ...(pollModel ? ["Polls model"] : []), "Status"]
                 .map((h) => <th key={h} style={{ ...STYLES.tableHead, whiteSpace: "nowrap" }}>{h}</th>)}
             </tr>
           </thead>
@@ -5441,12 +5575,18 @@ function LiveSeatTable({ seats, pollModel, meta, focusId, filter, setFilter }) {
               const cert = s.winProb == null || s.status === "not_started" ? null : Math.round(s.winProb * 100);
               const pm = pollModel?.seats?.[s.seatId];
               const cell = { ...STYLES.tableCell, padding: "8px 10px" };
+              const open = expandedId === s.seatId;
+              const o = s.overturn;
               return (
-                <tr key={s.seatId} id={`live-seat-${s.seatId}`} style={{ borderTop: "1px solid var(--border-2)",
-                  background: s.seatId === focusId ? "var(--subtle-bg)" : undefined,
+                <Fragment key={s.seatId}>
+                <tr id={`live-seat-${s.seatId}`} onClick={() => setExpandedId(open ? null : s.seatId)}
+                  aria-expanded={open} style={{ borderTop: "1px solid var(--border-2)", cursor: "pointer",
+                  background: s.seatId === focusId || open ? "var(--subtle-bg)" : undefined,
                   boxShadow: s.seatId === focusId ? "inset 3px 0 0 var(--text-1)" : undefined }}>
                   <td style={cell}>
-                    <div style={{ fontWeight: 600, color: "var(--text-1)" }}>{s.name}</div>
+                    <div style={{ fontWeight: 600, color: "var(--text-1)" }}>
+                      <span aria-hidden="true" style={{ display: "inline-block", width: 12, color: "var(--text-3)" }}>{open ? "▾" : "▸"}</span>{s.name}
+                    </div>
                     {s.region && <div style={{ fontSize: 11, color: "var(--text-3)" }}>{s.region}</div>}
                   </td>
                   <td style={{ ...cell, color: "var(--text-2)" }}>{s.countedPct.toFixed(0)}%</td>
@@ -5477,8 +5617,10 @@ function LiveSeatTable({ seats, pollModel, meta, focusId, filter, setFilter }) {
                     )}
                   </td>
                   <td style={{ ...cell, color: "var(--text-2)", whiteSpace: "nowrap" }}>
-                    {s.status === "called" || s.status === "projected" ? "Done"
-                      : s.callAt == null ? "—" : s.callAt <= s.countedPct ? "Now" : `~${s.callAt}%`}
+                    {s.calledBy === "vec" ? "Declared"
+                      : s.calledBy === "count" ? (o && o.needShare > 1 ? "Can't catch up" : `Called · needs ${Math.round(o.needShare * 100)}%`)
+                      : o ? `Needs ${Math.round(o.needShare * 100)}% of ~${fmtN(o.remaining)}`
+                      : "—"}
                   </td>
                   {pollModel && (
                     <td style={{ ...cell, whiteSpace: "nowrap", color: "var(--text-2)" }}>
@@ -5491,6 +5633,12 @@ function LiveSeatTable({ seats, pollModel, meta, focusId, filter, setFilter }) {
                       borderRadius: 5, padding: "2px 8px", whiteSpace: "nowrap" }}>{st.label}</span>
                   </td>
                 </tr>
+                {open && (
+                  <tr style={{ background: "var(--subtle-bg)" }}>
+                    <td colSpan={pollModel ? 9 : 8} style={{ padding: "0 12px" }}><LiveSeatDetail s={s} /></td>
+                  </tr>
+                )}
+                </Fragment>
               );
             })}
             {!rows.length && (
@@ -5505,7 +5653,9 @@ function LiveSeatTable({ seats, pollModel, meta, focusId, filter, setFilter }) {
         tonight's final two are the same parties as last time. "Counted" is first-preference
         votes as a share of expected turnout. Certainty is the chance the leader holds the seat;
         "Projected" means at least {Math.round(PROJECT_P * 100)}%, our call before the formal one.
-        "Call at" estimates how much of the seat must be counted for that, if the lead holds.
+        "To overturn" is the share of the votes still to count that the trailing candidate would
+        need to catch up; at {Math.round(CALL_NEED * 100)}% or more the seat is "Called" from the
+        count. Click a seat for its counts, primary votes and preferences.
         {meta?.attribution && <> Results data {meta.attribution}.</>}
       </div>
     </div>
@@ -5735,11 +5885,12 @@ function LiveSeatsAtGlance({ seats, onPick, focusId, isMobile }) {
 function LivePage({
   meta, projected, confidence, status, error, lastFetched, refresh,
   isMobile, devSnapshots, snapshotUrl, onPickSnapshot, sourceLabel, polling,
-  pollModel, liveSwing,
+  pollModel, liveSwing, tpp,
 }) {
   const hasData = projected && projected.length > 0 && confidence;
   const [tableFilter, setTableFilter] = useState("all");
   const [focusId, setFocusId] = useState(null);
+  const [expandedId, setExpandedId] = useState(null);
 
   // Point-estimate projected seat counts (deterministic winner per seat).
   const projCounts = useMemo(() => {
@@ -5763,7 +5914,7 @@ function LivePage({
   }, [projected, meta?.asAt]);
 
   // Clicking a seat anywhere shows it in the table.
-  const pickSeat = (id) => { setTableFilter("all"); setFocusId(id); };
+  const pickSeat = (id) => { setTableFilter("all"); setFocusId(id); setExpandedId(id); };
   useEffect(() => {
     if (!focusId) return;
     const el = typeof document !== "undefined" && document.getElementById(`live-seat-${focusId}`);
@@ -5930,6 +6081,25 @@ function LivePage({
             : confidence.pMajority.coalition >= 50 ? `Coalition majority (${confidence.pMajority.coalition}%)`
             : `Hung parliament most likely (${confidence.pMajority.hung}%) — ALP majority ${confidence.pMajority.alp}%, Coalition ${confidence.pMajority.coalition}%`}
         </div>
+        {tpp?.projected != null && (
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "6px 18px", marginTop: 12,
+            paddingTop: 12, borderTop: "1px solid var(--border-1)", fontSize: 13, color: "var(--text-2)" }}>
+            <span style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.07em", color: "var(--text-3)" }}>
+              Two-party preferred
+            </span>
+            <span>
+              <b style={{ color: GROUP_CONFIG.alp.color, fontSize: 18 }}>Labor {tpp.projected.toFixed(1)}%</b>
+              <span style={{ color: "var(--text-3)" }}> · </span>
+              <b style={{ color: GROUP_CONFIG.coalition.color, fontSize: 18 }}>Coalition {(100 - tpp.projected).toFixed(1)}%</b>
+              <span style={{ color: "var(--text-3)" }}> projected</span>
+            </span>
+            {tpp.counted != null && (
+              <span>Counted so far: Labor {tpp.counted.toFixed(1)}% <span style={{ color: "var(--text-3)" }}>
+                ({tpp.countedSeats} Labor-v-Coalition seats, {fmtN(tpp.countedVotes)} votes)</span></span>
+            )}
+            {pollModel?.alp2pp != null && <span>Final polls: Labor {pollModel.alp2pp.toFixed(1)}%</span>}
+          </div>
+        )}
       </div>
 
       <LiveChamber seats={projected} confidence={confidence} majority={majority}
@@ -5971,7 +6141,7 @@ function LivePage({
       </div>
 
       <LiveSeatTable seats={projected} pollModel={pollModel} meta={meta} focusId={focusId}
-        filter={tableFilter} setFilter={setTableFilter} />
+        filter={tableFilter} setFilter={setTableFilter} expandedId={expandedId} setExpandedId={setExpandedId} />
     </div>
   );
 }
@@ -6746,6 +6916,9 @@ export default function App() {
   const liveSeats = useMemo(
     () => withCallStatus(liveProjected, liveConfidence, LIVE_CONFIG.active.cfg),
     [liveProjected, liveConfidence]);
+  const liveTpp = useMemo(
+    () => (liveProjected ? statewide2pp(liveProjected, LIVE_CONFIG.active.cfg) : null),
+    [liveProjected]);
 
   const projCounts = useMemo(
     () => countByGroup(modelledSeats, (s) => s.modelled.winnerGroup),
@@ -7907,6 +8080,7 @@ export default function App() {
           sourceLabel={live.source?.label || "live"}
           polling={(live.source?.pollMs || 0) > 0}
           pollModel={LIVE_CONFIG.active.jurisdiction === "vic" ? vicPollsModel : null}
+          tpp={liveTpp}
           liveSwing={liveSwing}
         />
       )}

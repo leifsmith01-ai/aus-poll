@@ -293,3 +293,24 @@ describe("tile labels", () => {
     expect(ab.Mornington).not.toBe(ab.Mordialloc);
   });
 });
+
+// ─── Called from the count, and statewide 2PP ────────────────────────────────
+import { overturnCheck, statewide2pp, CALL_NEED } from "../live/project.js";
+describe("overturnCheck (call from the count)", () => {
+  const mk = (a, b, enrolment) => ({ enrolment, tcp: { pair: ["ALP", "LIB"], votes: { ALP: a, LIB: b } } });
+  it("needs share = (lead + remaining) / (2 * remaining)", () => {
+    const o = overturnCheck(mk(30000, 20000, 100000)); // max total 92,000 → 42,000 left
+    expect(o.leader).toBe("ALP");
+    expect(o.remaining).toBe(42000);
+    expect(o.needShare).toBeCloseTo((10000 + 42000) / 84000, 6);
+  });
+  it("calls a seat only when the trailer would need ≥ CALL_NEED of what is left", () => {
+    expect(overturnCheck(mk(30000, 20000, 100000)).needShare).toBeLessThan(CALL_NEED);
+    expect(overturnCheck(mk(50000, 20000, 100000)).needShare).toBeGreaterThan(CALL_NEED);
+  });
+  it("returns null without a usable 2CP or enrolment", () => {
+    expect(overturnCheck({ tcp: null })).toBeNull();
+    expect(overturnCheck(mk(10, 5, 0))).toBeNull();
+    expect(overturnCheck({ ...mk(10, 5, 100), tcpState: "withheld" })).toBeNull();
+  });
+});

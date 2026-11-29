@@ -40,13 +40,13 @@ const CORR_BASE = 3.0;          // statewide correlated swing sigma at 0 % count
 
 // A seat the commission has DECLARED is settled: no residual uncertainty.
 const DECLARED_SIGMA = 1e-6;
-const sigAlpCoal = (s) => (s.declared ? DECLARED_SIGMA : seatSigma(s.countedFraction));
-const sigOther = (s) => (s.declared ? DECLARED_SIGMA : nonAlpCoalSigma(s.countedFraction));
+const sigAlpCoal = (s) => (s.settled || s.declared ? DECLARED_SIGMA : seatSigma(s.countedFraction));
+const sigOther = (s) => (s.settled || s.declared ? DECLARED_SIGMA : nonAlpCoalSigma(s.countedFraction));
 
 // P(Labor wins) for a Labor-v-Coalition seat. A declared seat follows its declared winner,
 // which can differ from the sign of a near-50 indicative 2CP.
 function alpProb(s, delta, sig) {
-  if (s.declared) return s.winnerGroup === "alp" ? 1 : 0;
+  if (s.settled || s.declared) return s.winnerGroup === "alp" ? 1 : 0;
   return clamp01(normCDF((s.projAlp2pp - 50 + delta) / sig));
 }
 
@@ -79,7 +79,7 @@ export function computeLiveConfidence(projected, cfg) {
   }
 
   const meanCounted = seats.length
-    ? seats.reduce((a, s) => a + (s.declared ? 1 : (s.countedFraction || 0)), 0) / seats.length
+    ? seats.reduce((a, s) => a + (s.settled || s.declared ? 1 : (s.countedFraction || 0)), 0) / seats.length
     : 0;
 
   // ── Per-seat probabilities (for the table) ─────────────────────────────────
@@ -93,7 +93,7 @@ export function computeLiveConfidence(projected, cfg) {
   }
   for (const s of others) {
     const sig = sigOther(s);
-    const pHold = s.declared ? 1 : clamp01(normCDF((s.leaderPct - 50) / sig));
+    const pHold = s.settled || s.declared ? 1 : clamp01(normCDF((s.leaderPct - 50) / sig));
     seatWinProbs[s.seatId] = round3(pHold);
     // ALP win prob for an "other" seat: pHold if ALP leads, (1-pHold) if ALP is runner-up.
     const runnerUp = s.pair[0] === s.winnerParty ? s.pair[1] : s.pair[0];
@@ -236,7 +236,7 @@ const Z_PROJECT = 2.326;   // normal quantile for 0.99
 // PROJECT_P, if the lead holds. null when the seat is settled, has no live count behind
 // it, or the lead is too small ever to get there.
 export function estimateCallAt(s, cfg) {
-  if (!s || s.declared || s.status === "called") return null;
+  if (!s || s.settled || s.declared || s.status === "called") return null;
   if (s.basis === "baseline" || s.basis === "swing" || s.status === "not_started") return null;
   const isAlpCoal = s.projAlp2pp != null && s.pair?.includes("ALP")
     && s.pair.some((p) => cfg.groupOf(p) === "coalition");

@@ -149,6 +149,59 @@ function flowProjectedRef(tcp, partyShares, refParty) {
   return refParty === a ? projA : 100 - projA;
 }
 
+// ── Calling a seat from the count ─────────────────────────────────────────────
+// A seat is "called" when its 2CP trailer would need at least CALL_NEED of every vote
+// still to be counted to catch up (above 1 = mathematically impossible). The votes left
+// are counted generously: turnout up to MAX_TURNOUT of enrolment, informal votes included,
+// so the rule errs towards waiting.
+export const CALL_NEED = 0.75;
+export const MAX_TURNOUT = 0.92;
+
+export function overturnCheck(seat) {
+  const t = seat?.tcp;
+  if (!t || seat.tcpState === "withheld" || !t.pair || t.pair.length !== 2) return null;
+  const [a, b] = t.pair;
+  const va = Number(t.votes?.[a]), vb = Number(t.votes?.[b]);
+  if (!isFinite(va) || !isFinite(vb) || va + vb <= 0 || !(seat.enrolment > 0)) return null;
+  const leader = va >= vb ? a : b, trailer = leader === a ? b : a;
+  const lead = Math.abs(va - vb);
+  const remaining = Math.max(0, Math.round(seat.enrolment * MAX_TURNOUT) - (va + vb));
+  const needShare = remaining > 0 ? (lead + remaining) / (2 * remaining) : (lead > 0 ? Infinity : 0.5);
+  return { leader, trailer, lead, remaining, needShare, counted: va + vb };
+}
+
+// Labor's share of the statewide two-party-preferred (Labor v Coalition) vote.
+//   projected: every seat's projected Labor-v-Coalition split, weighted by expected votes.
+//              Seats whose final is not Labor v Coalition use their projected first
+//              preferences with the standard preference flows.
+//   counted:   raw 2CP votes so far, in seats whose 2CP count is Labor v Coalition.
+export function statewide2pp(seats, cfg) {
+  let w = 0, sum = 0, alp = 0, both = 0, n = 0;
+  const isCoal = (p) => cfg.groupOf(p) === "coalition";
+  for (const s of seats || []) {
+    const weight = s.expectedTotal || (s.enrolment ? s.enrolment * 0.88 : 40000);
+    let v = null;
+    if (s.projAlp2pp != null && s.pair?.some(isCoal)) v = s.projAlp2pp;
+    else if (s.projFp) {
+      const rows = Object.entries(s.projFp).map(([party, pct]) => ({ party, pct }));
+      if (rows.some((r) => r.pct > 0)) v = estimate2ppFromFp(rows, cfg);
+    }
+    if (v != null && isFinite(v)) { w += weight; sum += weight * v; }
+    const t = s.tcp;
+    if (t?.pair?.includes("ALP") && t.pair.some(isCoal) && t.votes) {
+      const other = t.pair.find((p) => p !== "ALP");
+      const va = Number(t.votes.ALP) || 0, vo = Number(t.votes[other]) || 0;
+      if (va + vo > 0) { alp += va; both += va + vo; n += 1; }
+    }
+  }
+  return {
+    projected: w > 0 ? +(sum / w).toFixed(2) : null,
+    counted: both > 0 ? +((100 * alp) / both).toFixed(2) : null,
+    countedSeats: n,
+    countedVotes: both,
+  };
+}
+
 function projectSeat(seat, base, meta, cfg) {
   const fpFraction = clamp01((seat.countedPct ?? 0) / 100);
   const fp = normalizeFp(seat.fp);
@@ -238,7 +291,12 @@ function projectSeat(seat, base, meta, cfg) {
   // No live estimate (e.g. 2CP withheld in a non-classic seat): the seat is still sitting
   // on its 2022 result, so it carries start-of-night uncertainty however many FPs are in.
   if (!hasEstimate) countedFraction = 0;
-  const status = classify(seat, countedFraction, margin2cp, cfg, fpFraction);
+  // Called from the count: the raw 2CP leader is the projected winner, and the trailer
+  // would need an implausible share of everything still to count.
+  const overturn = overturnCheck(seat);
+  const countCalled = !!overturn && seat.status !== "ec_called"
+    && overturn.leader === winnerParty && overturn.needShare >= CALL_NEED;
+  const status = countCalled ? "called" : classify(seat, countedFraction, margin2cp, cfg, fpFraction);
 
   return {
     seatId: seat.seatId,
@@ -247,6 +305,18 @@ function projectSeat(seat, base, meta, cfg) {
     countedPct: seat.countedPct ?? 0,
     countedFraction,                    // share of expected votes behind the PROJECTION (drives sigma)
     declared: seat.status === "ec_called",   // the commission has declared the seat
+    settled: seat.status === "ec_called" || countCalled,   // declared, or called from the count
+    calledBy: seat.status === "ec_called" ? "vec" : countCalled ? "count" : null,
+    overturn,                           // what the trailer would need to catch up (or null)
+    // Raw counts for the seat detail view.
+    tcp: seat.tcp ?? null,
+    matched: seat.matched ?? null,
+    enrolment: seat.enrolment ?? null,
+    expectedTotal: seat.expectedTotal ?? null,
+    votesCounted: seat.votesCounted ?? null,
+    boothsReturned: seat.boothsReturned ?? null,
+    boothsExpected: seat.boothsExpected ?? null,
+    elected: seat.elected ?? null,
     basis: usesTcp ? "tcp" : (hasEstimate ? "fp" : "baseline"),   // what the projection rests on
     tcpState: seat.tcpState ?? (seat.tcp ? "published" : "none"),
     lastUpdated: seat.lastUpdated,
@@ -362,7 +432,8 @@ function classify(seat, f, margin2cp, cfg, fpFraction = f) {
   const likely = cfg.likelyMargin ?? 4;
   const minLikely = cfg.minCountedForLikely ?? 0.1;
   if (f < minLikely) return "in_doubt";         // too little counted to say anything
-  if (f >= 0.85 && margin2cp >= called) return "called";
+  // (Seats are called from the count in projectSeat — see CALL_NEED — or by the VEC.)
+  void called;
   if (margin2cp >= likely) return "likely";
   return "in_doubt";
 }
