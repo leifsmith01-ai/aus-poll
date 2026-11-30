@@ -959,7 +959,55 @@
       "on": 21.0,
       "tpp": 42.0,
       "n": 3890
+    },
+    {
+      "scope": "VIC",
+      "pollster": "Resolve Strategic",
+      "date": "2026-11-23",
+      "alp": 20.0,
+      "lp": 31.0,
+      "grn": 13.0,
+      "ind": 4.0,
+      "on": 25.0,
+      "tpp": 41.0,
+      "n": 1000
+    },
+    {
+      "scope": "VIC",
+      "pollster": "Newspoll",
+      "date": "2026-11-25",
+      "alp": 20.0,
+      "lp": 33.0,
+      "grn": 17.0,
+      "ind": 12.0,
+      "on": 18.0,
+      "tpp": 42.5,
+      "n": 1506
+    },
+    {
+      "scope": "VIC",
+      "pollster": "DemosAU",
+      "date": "2026-11-25",
+      "alp": 19.0,
+      "lp": 34.0,
+      "grn": 16.0,
+      "ind": 6.0,
+      "on": 16.0,
+      "tpp": 45.0,
+      "n": 2092
+    },
+    {
+      "scope": "VIC",
+      "pollster": "Freshwater Strategy",
+      "date": "2026-11-26",
+      "alp": 21.0,
+      "lp": 34.0,
+      "grn": 15.0,
+      "ind": 8.0,
+      "on": 23.0,
+      "tpp": 42.0,
+      "n": 1026
     }
   ],
-  "retrieved": "2026-11-23"
+  "retrieved": "2026-11-30"
 }
