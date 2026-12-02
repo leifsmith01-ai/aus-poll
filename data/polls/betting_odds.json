@@ -2,36 +2,33 @@
   "source": "smarkets",
   "national": {
     "coalition_majority": {
-      "decimal_odds": 1.99,
-      "implied_prob": 0.5016
+      "decimal_odds": 1.95,
+      "implied_prob": 0.5136
     },
     "alp_majority": {
-      "decimal_odds": 2.43,
-      "implied_prob": 0.4109,
-      "implied_2pp": 49.66
+      "decimal_odds": 2.54,
+      "implied_prob": 0.3936,
+      "implied_2pp": 49.6
     }
   },
   "seats": {},
   "state_elections": {
     "vic": {
-      "source": "smarkets",
-      "market_name": "Winning Party",
+      "source": "manual",
+      "as_of": "2026-06-09",
+      "note": "Indicative \u2014 Betfair Exchange snapshot; race near-even with Coalition a slight favourite.",
       "election_name": "2026 Victorian State Election",
       "date": "2026-11-28",
       "chamber": "Legislative Assembly",
       "total_seats": 88,
       "majority": 45,
-      "other_any_other": {
-        "decimal_odds": 3.0,
-        "implied_prob": 0.3333
+      "alp_win": {
+        "decimal_odds": 2.12,
+        "implied_prob": 0.48
       },
       "coalition_win": {
-        "decimal_odds": 3.0,
-        "implied_prob": 0.3333
-      },
-      "alp_win": {
-        "decimal_odds": 3.0,
-        "implied_prob": 0.3333
+        "decimal_odds": 1.94,
+        "implied_prob": 0.52
       },
       "seats": {
         "Kew": {
@@ -137,7 +134,7 @@
     }
   },
   "national_market_name": "Party to Provide the Next Prime Minister of Australia",
-  "generated": "2026-12-01",
+  "generated": "2026-12-02",
   "sigma_per_seat": 2.5,
   "sigma_national": 1.5
 }
