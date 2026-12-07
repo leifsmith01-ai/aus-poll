@@ -6901,7 +6901,7 @@ export default function App() {
   // outcome via swing vs the prior-election baseline, and quantifies confidence.
   const [liveSnapshotUrl, setLiveSnapshotUrl] = useState(null);
   // No source id: the hook picks the sample or, from election night, the live proxy.
-  const live = useLiveResults(null, liveSnapshotUrl);
+  const live = useLiveResults(null, liveSnapshotUrl, !!LIVE_CONFIG.active?.enabled);
   const liveProjected = useMemo(
     () => (live.feed ? projectSeats(live.feed, live.baseline, LIVE_CONFIG.active.cfg) : null),
     [live.feed, live.baseline]);

@@ -360,3 +360,26 @@ def test_2cp_totals_from_the_district_page_summary_table():
     # Used by build_seat when the 2CP booth page failed.
     seat2 = web.build_seat(page("bass-2022.vc.html"), None, now_iso=NOW, district_html=page_html)
     assert seat2["tcp"]["votes"]["LP"] == 8589
+
+
+# ── Hyphenated surnames (2026: "MATTHEWS-WARD, Kathleen" arrived as "MATTHEWS" + a
+#    made-up party "WK", and her Labor votes were lost from Labor's tally) ──────────
+
+def test_hyphenated_surname_is_rejoined_and_its_party_taken_from_the_district_page():
+    vc = ('<table><tr><th>Voting centre</th>'
+          '<th><a>DUZOVA, Baris</a><hr/>Liberal</th>'
+          '<th><a> MATTHEWS </a><hr/>WARD, Kathleen</th>'
+          '<th><a>DAVINDER KAUR</a><hr/>The Republican</th></tr>'
+          '<tr><td>Broadmeadows</td><td>10</td><td>20</td><td>1</td></tr></table>')
+    cols = web.parse_results_table(vc)["columns"]
+    assert [(c["name"], c["party"]) for c in cols] == [
+        ("DUZOVA, Baris", "Liberal"), ("MATTHEWS-WARD, Kathleen", ""),
+        ("DAVINDER KAUR", "The Republican")]               # a one-word name is left alone
+    district = ('<table><tr><th>Candidate</th><th>Party</th><th>1st pref. votes</th><th>% votes</th></tr>'
+                '<tr><td>DUZOVA, Baris</td><td>Liberal</td><td>7,461</td><td>19.22%</td></tr>'
+                '<tr><td>MATTHEWS-WARD, Kathleen</td><td>Australian Labor Party</td><td>9,848</td><td>25.37%</td></tr>'
+                '<tr><td>EL YOUSSEF, Mohamad</td><td></td><td>680</td><td>1.75%</td></tr></table>')
+    parties = web.district_parties(district)
+    assert parties[web._norm_name("MATTHEWS-WARD, Kathleen")] == "Australian Labor Party"
+    assert parties[web._norm_name("EL YOUSSEF, Mohamad")] == ""
+    assert web.district_parties(None) == {}

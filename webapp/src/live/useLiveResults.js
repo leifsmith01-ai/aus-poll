@@ -9,8 +9,9 @@ import { resolveSource, msUntilLive } from "./sources.js";
 // useLiveResults(sourceId, overrideUrl) ->
 //   { feed, baseline, status, error, lastFetched, refresh, source }
 // overrideUrl lets the UI swap the feed URL (e.g. dev snapshot selector) without a reload.
+// enabled=false (the Live tab is switched off) fetches and polls nothing.
 // status: "loading" | "ok" | "waiting" (source up, counting not started) | "error"
-export function useLiveResults(sourceId, overrideUrl) {
+export function useLiveResults(sourceId, overrideUrl, enabled = true) {
   const [feed, setFeed] = useState(null);
   const [baseline, setBaseline] = useState(null);
   const [status, setStatus] = useState("loading");
@@ -22,6 +23,7 @@ export function useLiveResults(sourceId, overrideUrl) {
   // afternoon moves onto the live count by itself.
   const [, setTick] = useState(0);
   useEffect(() => {
+    if (!enabled) return undefined;
     const ms = msUntilLive();
     if (ms == null || ms > 2 ** 31 - 1) return undefined;
     const t = setTimeout(() => setTick((n) => n + 1), ms + 1000);
@@ -35,6 +37,7 @@ export function useLiveResults(sourceId, overrideUrl) {
 
   // Load the baseline once per source.
   useEffect(() => {
+    if (!enabled) return undefined;
     let cancelled = false;
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
     fetchBaseline(source, { signal: ctrl?.signal })
@@ -42,10 +45,11 @@ export function useLiveResults(sourceId, overrideUrl) {
       .catch(() => { if (!cancelled) setBaseline(null); });
     return () => { cancelled = true; ctrl?.abort(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [source.baselineUrl]);
+  }, [source.baselineUrl, enabled]);
 
   // Poll the feed.
   useEffect(() => {
+    if (!enabled) return undefined;
     setStatus("loading");
     setError(null);
     const poller = createPoller({
@@ -73,7 +77,7 @@ export function useLiveResults(sourceId, overrideUrl) {
     poller.start();
     return () => poller.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [source.url, source.adapter, source.auto, search]);
+  }, [source.url, source.adapter, source.auto, search, enabled]);
 
   const refresh = useCallback(() => pollerRef.current?.refreshNow(), []);
 
