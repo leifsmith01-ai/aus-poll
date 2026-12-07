@@ -101,7 +101,9 @@ export const LIVE_CONFIG = {
     baselineElectionId: "vic_2022",
     majority: 45,
     totalSeats: 88,
-    enabled: true,
+    // Off since the count finished (Dec 2026). Set back to true to show the tab again —
+    // it still reads the last snapshot on the live-feed branch.
+    enabled: false,
     cfg: LIVE_CFG,
   },
   sources: LIVE_SOURCES,

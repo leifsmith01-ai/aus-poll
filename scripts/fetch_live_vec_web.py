@@ -154,6 +154,12 @@ def parse_results_table(page: str):
             for r in header_rows:
                 if j < len(r):
                     chunks.extend(_clean(r[j]))
+            # A hyphenated surname arrives split across two chunks, and the VEC then
+            # drops the party: "MATTHEWS-WARD, Kathleen (ALP)" -> ["MATTHEWS",
+            # "WARD, Kathleen"]. Rejoin it; the party comes from the district page.
+            if len(chunks) >= 2 and "," not in chunks[0] and "," in chunks[1] \
+                    and chunks[0].isupper() and chunks[1].split(",")[0].isupper():
+                chunks = [f"{chunks[0]}-{chunks[1]}"] + chunks[2:]
             name = chunks[0] if chunks else ""
             party = " ".join(chunks[1:])
             low = name.lower()
@@ -319,9 +325,11 @@ def build_seat(vc_html: str, tcp_html: str | None, url: str = "", *, now_iso: st
 
     # Candidates, with unique party codes within the seat (IND, IND#2, ...).
     fp, counts, by_name = [], {}, {}
+    listed = district_parties(district_html)
     for k in cand_ix:
         c = cols[k]
-        code = core.party_code(c["party"] or None, not c["party"])
+        party = c["party"] or listed.get(_norm_name(c["name"]), "")
+        code = core.party_code(party or None, not party)
         counts[code] = counts.get(code, 0) + 1
         key = code if counts[code] == 1 else f"{code}#{counts[code]}"
         row = {"party": key, "name": c["name"], "candidateId": c["name"],
@@ -385,6 +393,31 @@ def build_seat(vc_html: str, tcp_html: str | None, url: str = "", *, now_iso: st
 
 def _norm_name(n: str) -> str:
     return re.sub(r"[^a-z]", "", (n or "").lower())
+
+
+def district_parties(district_html) -> dict:
+    """{normalised candidate name: registered party} from the district page's first-
+    preference table (Candidate | Party | 1st pref. votes | % votes). Independents
+    have an empty party cell. Used when the voting-centre page omits a party."""
+    if not district_html:
+        return {}
+    p = _TableParser()
+    p.feed(district_html)
+    for rows in p.tables:
+        if not rows:
+            continue
+        head = [" ".join(_clean(c)).lower() for c in rows[0]]
+        if "candidate" not in head or "party" not in head:
+            continue
+        ci, pi = head.index("candidate"), head.index("party")
+        out = {}
+        for r in rows[1:]:
+            cells = [" ".join(_clean(c)) for c in r]
+            if len(cells) > max(ci, pi) and cells[ci]:
+                out[_norm_name(cells[ci])] = cells[pi]
+        if out:
+            return out
+    return {}
 
 
 def summary_tcp(district_html, fp_by_name, exp_total, formal, total):

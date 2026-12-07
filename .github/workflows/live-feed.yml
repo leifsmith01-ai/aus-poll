@@ -44,11 +44,12 @@ name: Live Feed Proxy
 # This never touches main; the live-feed branch is disposable afterwards.
 
 on:
-  schedule:
-    - cron: "41 6 28 11 *"        # 17:41 AEDT election night — long run
-    - cron: "23 12 28 11 *"       # 23:23 AEDT — second long run
-    - cron: "17 */2 29,30 11 *"   # every 2h, Sun-Mon after the election
-    - cron: "17 */3 1-12 12 *"    # every 3h for the following fortnight
+  # The 2026 schedule was removed after the count (Dec 2026). For the next election,
+  # restore a schedule like this one (cron has no year) and update ELECTION_WINDOW:
+  #   - cron: "41 6 28 11 *"        # election night — long run
+  #   - cron: "23 12 28 11 *"       # second long run
+  #   - cron: "17 */2 29,30 11 *"   # every 2h for two days
+  #   - cron: "17 */3 1-12 12 *"    # every 3h for the following fortnight
   workflow_dispatch:
     inputs:
       mode:
