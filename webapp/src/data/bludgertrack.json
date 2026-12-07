@@ -1,7 +1,7 @@
 {
   "source": "BludgerTrack (pollbludger.net)",
   "url": "https://www.pollbludger.net/fed2028/bludgertrack/xml/current.xml",
-  "retrieved": "2026-11-30",
+  "retrieved": "2026-12-07",
   "note": "NAT scope polls only. tpp=null means not reported by pollster. n=sample size (approx for some pollsters).",
   "polls": [
     {
@@ -2971,6 +2971,54 @@
       "teal": 0.0,
       "tpp": null,
       "n": 1229
+    },
+    {
+      "scope": "NAT",
+      "pollster": "DemosAU",
+      "date": "2026-11-15",
+      "alp": 27.0,
+      "coal": 25.0,
+      "grn": 12.0,
+      "on": 23.0,
+      "teal": 0.0,
+      "tpp": null,
+      "n": 1464
+    },
+    {
+      "scope": "NAT",
+      "pollster": "Essential Research",
+      "date": "2026-11-23",
+      "alp": 26.0,
+      "coal": 25.0,
+      "grn": 13.0,
+      "on": 26.0,
+      "teal": 0.0,
+      "tpp": null,
+      "n": 1017
+    },
+    {
+      "scope": "NAT",
+      "pollster": "Roy Morgan",
+      "date": "2026-11-29",
+      "alp": 23.5,
+      "coal": 26.5,
+      "grn": 15.5,
+      "on": 21.5,
+      "teal": 0.0,
+      "tpp": null,
+      "n": 2636
+    },
+    {
+      "scope": "NAT",
+      "pollster": "YouGov",
+      "date": "2026-12-01",
+      "alp": 24.0,
+      "coal": 22.0,
+      "grn": 15.0,
+      "on": 26.0,
+      "teal": 0.0,
+      "tpp": 50.0,
+      "n": 1555
     }
   ]
 }
