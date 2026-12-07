@@ -461,7 +461,14 @@ def summary_tcp(district_html, fp_by_name, exp_total, formal, total):
             "source": "district-summary",
         }, "published"
     text = " ".join(page_text_lines(district_html)).lower()
-    return None, ("withheld" if "withheld" in text else "none")
+    if "3-candidate-preferred" in text or "3cp candidate totals" in text:
+        # The VEC swaps the 2CP for a 3-candidate count when the final two are unclear;
+        # the winner is only known after its full distribution of preferences.
+        return None, "three_cp"
+    # "We have removed the 2-candidate-preferred totals ... It's not clear which
+    # candidates would have the highest number of votes" (2026) means withheld too.
+    removed = "removed the 2-candidate-preferred" in text
+    return None, ("withheld" if "withheld" in text or removed else "none")
 
 
 def build_tcp(tcp_html, fp_by_name, fp_parcels, fp_cand_ix, exp_total, formal, total,
@@ -757,7 +764,7 @@ def keep_previous_tcp(seats: list, args) -> list:
         return seats
     for s in seats:
         old = prev.get(s["seatId"]) if s else None
-        if s and s.get("tcp") is None and s.get("tcpState") != "withheld" and old and old.get("tcp"):
+        if s and s.get("tcp") is None and s.get("tcpState") not in ("withheld", "three_cp") and old and old.get("tcp"):
             s["tcp"], s["tcpState"] = old["tcp"], old.get("tcpState", "published")
     return seats
 
