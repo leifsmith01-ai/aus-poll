@@ -1,0 +1,2695 @@
+{
+ "election": "vic_2026",
+ "date": "28 November 2026",
+ "source": "Victorian Electoral Commission results website, \u00a9 Victorian Electoral Commission, CC BY 4.0",
+ "asAt": "2026-12-13T21:45:46+00:00",
+ "final": false,
+ "statewide_fp": {
+  "alp": 17.9,
+  "coal": 35.3,
+  "grn": 14.8,
+  "ind": 3.4,
+  "on": 20.5,
+  "other": 8.1
+ },
+ "seat_tally": {
+  "LP": 63,
+  "NP": 11,
+  "GRN": 9,
+  "ALP": 3,
+  "ON": 2
+ },
+ "seats": [
+  {
+   "name": "Albert Park",
+   "fp": {
+    "alp": 17.6,
+    "coal": 37.7,
+    "grn": 23.0,
+    "ind": 7.4,
+    "on": 10.1,
+    "other": 4.2
+   },
+   "formal": 42607,
+   "enrolment": 51117,
+   "countedPct": 99.19,
+   "winner": {
+    "party": "LP",
+    "name": "COOK, Andrew"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 52.08
+    },
+    {
+     "party": "GRN",
+     "pct": 47.92
+    }
+   ],
+   "margin": 2.08,
+   "dop": true
+  },
+  {
+   "name": "Ashwood",
+   "fp": {
+    "alp": 17.3,
+    "coal": 47.0,
+    "grn": 18.0,
+    "ind": 4.4,
+    "on": 8.9,
+    "other": 4.5
+   },
+   "formal": 47248,
+   "enrolment": 53131,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "ZOGRAPHOS, Theo"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 60.62
+    },
+    {
+     "party": "GRN",
+     "pct": 39.38
+    }
+   ],
+   "margin": 10.62,
+   "dop": true
+  },
+  {
+   "name": "Bass",
+   "fp": {
+    "alp": 14.6,
+    "coal": 35.1,
+    "grn": 13.4,
+    "ind": 0.0,
+    "on": 31.3,
+    "other": 5.5
+   },
+   "formal": 52002,
+   "enrolment": 57998,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "HALSTEAD, Rochelle"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 62.52
+    },
+    {
+     "party": "ON",
+     "pct": 37.48
+    }
+   ],
+   "margin": 12.52,
+   "dop": true
+  },
+  {
+   "name": "Bayswater",
+   "fp": {
+    "alp": 18.5,
+    "coal": 37.9,
+    "grn": 14.8,
+    "ind": 1.5,
+    "on": 20.2,
+    "other": 7.0
+   },
+   "formal": 44944,
+   "enrolment": 51511,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "KITCHEN, David"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 62.71
+    },
+    {
+     "party": "ALP",
+     "pct": 37.29
+    }
+   ],
+   "margin": 12.71,
+   "dop": true
+  },
+  {
+   "name": "Bellarine",
+   "fp": {
+    "alp": 22.2,
+    "coal": 36.4,
+    "grn": 17.2,
+    "ind": 2.3,
+    "on": 19.0,
+    "other": 2.9
+   },
+   "formal": 53035,
+   "enrolment": 59824,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "WHITEHEAD, Callum"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 59.2
+    },
+    {
+     "party": "ALP",
+     "pct": 40.8
+    }
+   ],
+   "margin": 9.2,
+   "dop": true
+  },
+  {
+   "name": "Benambra",
+   "fp": {
+    "alp": 4.0,
+    "coal": 27.7,
+    "grn": 4.4,
+    "ind": 31.7,
+    "on": 27.1,
+    "other": 5.2
+   },
+   "formal": 44048,
+   "enrolment": 51973,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "MARTIN, Steve"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 50.13
+    },
+    {
+     "party": "IND",
+     "pct": 49.87
+    }
+   ],
+   "margin": 0.13,
+   "dop": true
+  },
+  {
+   "name": "Bendigo East",
+   "fp": {
+    "alp": 16.8,
+    "coal": 38.3,
+    "grn": 12.2,
+    "ind": 2.3,
+    "on": 22.1,
+    "other": 8.2
+   },
+   "formal": 48773,
+   "enrolment": 56152,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "NP",
+    "name": "LETHLEAN, Andrew"
+   },
+   "tcp": [
+    {
+     "party": "NP",
+     "pct": 66.66
+    },
+    {
+     "party": "ALP",
+     "pct": 33.34
+    }
+   ],
+   "margin": 16.66,
+   "dop": true
+  },
+  {
+   "name": "Bendigo West",
+   "fp": {
+    "alp": 19.6,
+    "coal": 27.6,
+    "grn": 17.4,
+    "ind": 0.0,
+    "on": 23.9,
+    "other": 11.6
+   },
+   "formal": 43282,
+   "enrolment": 49735,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "NP",
+    "name": "HUTCHINGS, David"
+   },
+   "tcp": [
+    {
+     "party": "NP",
+     "pct": 54.53
+    },
+    {
+     "party": "GRN",
+     "pct": 45.47
+    }
+   ],
+   "margin": 4.53,
+   "dop": true
+  },
+  {
+   "name": "Bentleigh",
+   "fp": {
+    "alp": 23.4,
+    "coal": 46.1,
+    "grn": 13.5,
+    "ind": 0.0,
+    "on": 13.3,
+    "other": 3.7
+   },
+   "formal": 49905,
+   "enrolment": 54956,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "PUTT, Tynan"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 61.86
+    },
+    {
+     "party": "ALP",
+     "pct": 38.14
+    }
+   ],
+   "margin": 11.86,
+   "dop": true
+  },
+  {
+   "name": "Berwick",
+   "fp": {
+    "alp": 14.9,
+    "coal": 47.4,
+    "grn": 13.1,
+    "ind": 0.6,
+    "on": 19.3,
+    "other": 4.7
+   },
+   "formal": 58405,
+   "enrolment": 67010,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "BATTIN, Brad"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 71.47
+    },
+    {
+     "party": "ALP",
+     "pct": 28.53
+    }
+   ],
+   "margin": 21.47,
+   "dop": true
+  },
+  {
+   "name": "Box Hill",
+   "fp": {
+    "alp": 21.0,
+    "coal": 43.3,
+    "grn": 17.2,
+    "ind": 4.4,
+    "on": 8.4,
+    "other": 5.6
+   },
+   "formal": 47031,
+   "enrolment": 52758,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "HOUGUET, Sally"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 57.5
+    },
+    {
+     "party": "GRN",
+     "pct": 42.5
+    }
+   ],
+   "margin": 7.5,
+   "dop": true
+  },
+  {
+   "name": "Brighton",
+   "fp": {
+    "alp": 12.2,
+    "coal": 57.1,
+    "grn": 18.0,
+    "ind": 0.5,
+    "on": 8.3,
+    "other": 3.9
+   },
+   "formal": 44950,
+   "enrolment": 50950,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "NEWBURY, James"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 68.29
+    },
+    {
+     "party": "GRN",
+     "pct": 31.71
+    }
+   ],
+   "margin": 18.29,
+   "dop": true,
+   "declared": "LP"
+  },
+  {
+   "name": "Broadmeadows",
+   "fp": {
+    "alp": 25.3,
+    "coal": 19.2,
+    "grn": 17.6,
+    "ind": 4.0,
+    "on": 17.9,
+    "other": 15.9
+   },
+   "formal": 39505,
+   "enrolment": 51575,
+   "countedPct": 96.88,
+   "winner": {
+    "party": "GRN",
+    "name": "NASIM, Maryam"
+   },
+   "tcp": [
+    {
+     "party": "GRN",
+     "pct": 55.51
+    },
+    {
+     "party": "LP",
+     "pct": 44.49
+    }
+   ],
+   "margin": 5.51,
+   "dop": true
+  },
+  {
+   "name": "Brunswick",
+   "fp": {
+    "alp": 15.9,
+    "coal": 13.1,
+    "grn": 44.2,
+    "ind": 2.1,
+    "on": 4.9,
+    "other": 19.7
+   },
+   "formal": 48192,
+   "enrolment": 56194,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "GRN",
+    "name": "PULFORD, Adam"
+   },
+   "tcp": [
+    {
+     "party": "GRN",
+     "pct": 65.61
+    },
+    {
+     "party": "VS",
+     "pct": 34.39
+    }
+   ],
+   "margin": 15.61,
+   "dop": true
+  },
+  {
+   "name": "Bulleen",
+   "fp": {
+    "alp": 14.7,
+    "coal": 53.6,
+    "grn": 12.3,
+    "ind": 3.0,
+    "on": 12.6,
+    "other": 3.9
+   },
+   "formal": 44499,
+   "enrolment": 51233,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "GUY, Matthew"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 70.38
+    },
+    {
+     "party": "GRN",
+     "pct": 29.62
+    }
+   ],
+   "margin": 20.38,
+   "dop": true,
+   "declared": "LP"
+  },
+  {
+   "name": "Bundoora",
+   "fp": {
+    "alp": 23.6,
+    "coal": 32.3,
+    "grn": 15.9,
+    "ind": 2.7,
+    "on": 18.1,
+    "other": 7.4
+   },
+   "formal": 42680,
+   "enrolment": 48975,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "PARR, Chris"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 55.51
+    },
+    {
+     "party": "ALP",
+     "pct": 44.49
+    }
+   ],
+   "margin": 5.51,
+   "dop": true
+  },
+  {
+   "name": "Carrum",
+   "fp": {
+    "alp": 21.2,
+    "coal": 33.4,
+    "grn": 12.2,
+    "ind": 0.0,
+    "on": 24.7,
+    "other": 8.3
+   },
+   "formal": 47289,
+   "enrolment": 54535,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "SHELLEY, Jeff"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 60.57
+    },
+    {
+     "party": "ALP",
+     "pct": 39.43
+    }
+   ],
+   "margin": 10.57,
+   "dop": true
+  },
+  {
+   "name": "Caulfield",
+   "fp": {
+    "alp": 13.9,
+    "coal": 52.4,
+    "grn": 19.3,
+    "ind": 1.3,
+    "on": 8.3,
+    "other": 4.8
+   },
+   "formal": 44130,
+   "enrolment": 51087,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "SOUTHWICK, David"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 64.65
+    },
+    {
+     "party": "GRN",
+     "pct": 35.35
+    }
+   ],
+   "margin": 14.65,
+   "dop": true,
+   "declared": "LP"
+  },
+  {
+   "name": "Clarinda",
+   "fp": {
+    "alp": 29.3,
+    "coal": 32.9,
+    "grn": 11.7,
+    "ind": 7.7,
+    "on": 14.1,
+    "other": 4.3
+   },
+   "formal": 42327,
+   "enrolment": 49578,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "PAGANIS, John"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 53.39
+    },
+    {
+     "party": "ALP",
+     "pct": 46.61
+    }
+   ],
+   "margin": 3.39,
+   "dop": true
+  },
+  {
+   "name": "Cranbourne",
+   "fp": {
+    "alp": 24.0,
+    "coal": 29.3,
+    "grn": 12.4,
+    "ind": 0.0,
+    "on": 24.7,
+    "other": 9.7
+   },
+   "formal": 49813,
+   "enrolment": 58761,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "TRIPODI, Gino"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 59.62
+    },
+    {
+     "party": "ALP",
+     "pct": 40.38
+    }
+   ],
+   "margin": 9.62,
+   "dop": true
+  },
+  {
+   "name": "Croydon",
+   "fp": {
+    "alp": 15.7,
+    "coal": 40.0,
+    "grn": 15.2,
+    "ind": 4.1,
+    "on": 18.5,
+    "other": 6.4
+   },
+   "formal": 49151,
+   "enrolment": 55612,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "WOOLDRIDGE, Toby"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 64.37
+    },
+    {
+     "party": "GRN",
+     "pct": 35.63
+    }
+   ],
+   "margin": 14.37,
+   "dop": true
+  },
+  {
+   "name": "Dandenong",
+   "fp": {
+    "alp": 34.4,
+    "coal": 25.5,
+    "grn": 14.6,
+    "ind": 1.6,
+    "on": 17.1,
+    "other": 6.8
+   },
+   "formal": 42609,
+   "enrolment": 54251,
+   "countedPct": 99.42,
+   "winner": {
+    "party": "ALP",
+    "name": "WILLIAMS, Gabrielle"
+   },
+   "tcp": [
+    {
+     "party": "ALP",
+     "pct": 53.17
+    },
+    {
+     "party": "LP",
+     "pct": 46.83
+    }
+   ],
+   "margin": 3.17,
+   "provisional": [
+    "not yet declared"
+   ]
+  },
+  {
+   "name": "Eildon",
+   "fp": {
+    "alp": 9.6,
+    "coal": 34.6,
+    "grn": 13.0,
+    "ind": 6.1,
+    "on": 30.8,
+    "other": 5.9
+   },
+   "formal": 45447,
+   "enrolment": 51711,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "MCLEISH, Cindy"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 63.53
+    },
+    {
+     "party": "ON",
+     "pct": 36.47
+    }
+   ],
+   "margin": 13.53,
+   "dop": true
+  },
+  {
+   "name": "Eltham",
+   "fp": {
+    "alp": 21.1,
+    "coal": 39.1,
+    "grn": 17.1,
+    "ind": 0.0,
+    "on": 16.2,
+    "other": 6.5
+   },
+   "formal": 46131,
+   "enrolment": 50567,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "BYRNES, Paul"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 58.09
+    },
+    {
+     "party": "GRN",
+     "pct": 41.91
+    }
+   ],
+   "margin": 8.09,
+   "dop": true
+  },
+  {
+   "name": "Essendon",
+   "fp": {
+    "alp": 18.3,
+    "coal": 29.9,
+    "grn": 17.0,
+    "ind": 14.7,
+    "on": 12.1,
+    "other": 8.0
+   },
+   "formal": 46486,
+   "enrolment": 53729,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "LE DEUX, Tommy"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 51.75
+    },
+    {
+     "party": "GRN",
+     "pct": 48.25
+    }
+   ],
+   "margin": 1.75,
+   "dop": true
+  },
+  {
+   "name": "Eureka",
+   "fp": {
+    "alp": 16.8,
+    "coal": 27.5,
+    "grn": 14.7,
+    "ind": 4.5,
+    "on": 30.4,
+    "other": 6.1
+   },
+   "formal": 50242,
+   "enrolment": 58117,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "ON",
+    "name": "BALLINGER, Paul"
+   },
+   "tcp": [
+    {
+     "party": "ON",
+     "pct": 57.19
+    },
+    {
+     "party": "GRN",
+     "pct": 42.81
+    }
+   ],
+   "margin": 7.19,
+   "dop": true
+  },
+  {
+   "name": "Euroa",
+   "fp": {
+    "alp": 9.6,
+    "coal": 43.4,
+    "grn": 7.4,
+    "ind": 0.0,
+    "on": 33.8,
+    "other": 5.7
+   },
+   "formal": 46300,
+   "enrolment": 53147,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "NP",
+    "name": "CLEELAND, Annabelle"
+   },
+   "tcp": [
+    {
+     "party": "NP",
+     "pct": 62.64
+    },
+    {
+     "party": "ON",
+     "pct": 37.36
+    }
+   ],
+   "margin": 12.64,
+   "dop": true
+  },
+  {
+   "name": "Evelyn",
+   "fp": {
+    "alp": 12.5,
+    "coal": 41.9,
+    "grn": 12.8,
+    "ind": 0.0,
+    "on": 25.4,
+    "other": 7.4
+   },
+   "formal": 47711,
+   "enrolment": 53163,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "VALLENCE, Bridget"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 69.71
+    },
+    {
+     "party": "ON",
+     "pct": 30.29
+    }
+   ],
+   "margin": 19.71,
+   "dop": true
+  },
+  {
+   "name": "Footscray",
+   "fp": {
+    "alp": 21.6,
+    "coal": 19.1,
+    "grn": 24.4,
+    "ind": 8.0,
+    "on": 9.1,
+    "other": 17.7
+   },
+   "formal": 42103,
+   "enrolment": 51960,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "GRN",
+    "name": "PEREYRA, Elena"
+   },
+   "tcp": [
+    {
+     "party": "GRN",
+     "pct": 65.57
+    },
+    {
+     "party": "LP",
+     "pct": 34.43
+    }
+   ],
+   "margin": 15.57,
+   "dop": true
+  },
+  {
+   "name": "Frankston",
+   "fp": {
+    "alp": 19.1,
+    "coal": 30.6,
+    "grn": 15.4,
+    "ind": 3.1,
+    "on": 21.1,
+    "other": 10.7
+   },
+   "formal": 42676,
+   "enrolment": 51237,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "AMBRY, Bree"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 57.92
+    },
+    {
+     "party": "ALP",
+     "pct": 42.08
+    }
+   ],
+   "margin": 7.92,
+   "provisional": [
+    "not yet declared"
+   ]
+  },
+  {
+   "name": "Geelong",
+   "fp": {
+    "alp": 19.1,
+    "coal": 32.7,
+    "grn": 21.3,
+    "ind": 0.0,
+    "on": 20.2,
+    "other": 6.7
+   },
+   "formal": 46926,
+   "enrolment": 53903,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "POBJOY, Andy"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 54.57
+    },
+    {
+     "party": "GRN",
+     "pct": 45.43
+    }
+   ],
+   "margin": 4.57,
+   "dop": true
+  },
+  {
+   "name": "Gippsland East",
+   "fp": {
+    "alp": 7.9,
+    "coal": 38.9,
+    "grn": 9.4,
+    "ind": 0.0,
+    "on": 36.9,
+    "other": 7.0
+   },
+   "formal": 44671,
+   "enrolment": 51687,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "NP",
+    "name": "RENDELL, Gemma"
+   },
+   "tcp": [
+    {
+     "party": "NP",
+     "pct": 59.01
+    },
+    {
+     "party": "ON",
+     "pct": 40.99
+    }
+   ],
+   "margin": 9.01,
+   "dop": true
+  },
+  {
+   "name": "Gippsland South",
+   "fp": {
+    "alp": 10.8,
+    "coal": 38.4,
+    "grn": 10.5,
+    "ind": 1.2,
+    "on": 35.1,
+    "other": 3.9
+   },
+   "formal": 44442,
+   "enrolment": 50953,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "NP",
+    "name": "O'BRIEN, Danny"
+   },
+   "tcp": [
+    {
+     "party": "NP",
+     "pct": 61.68
+    },
+    {
+     "party": "ON",
+     "pct": 38.32
+    }
+   ],
+   "margin": 11.68,
+   "dop": true
+  },
+  {
+   "name": "Glen Waverley",
+   "fp": {
+    "alp": 22.7,
+    "coal": 48.9,
+    "grn": 12.7,
+    "ind": 0.0,
+    "on": 10.1,
+    "other": 5.6
+   },
+   "formal": 44959,
+   "enrolment": 50821,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "SUN, Jacky"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 63.51
+    },
+    {
+     "party": "ALP",
+     "pct": 36.49
+    }
+   ],
+   "margin": 13.51,
+   "dop": true
+  },
+  {
+   "name": "Greenvale",
+   "fp": {
+    "alp": 23.4,
+    "coal": 24.8,
+    "grn": 10.8,
+    "ind": 7.6,
+    "on": 23.3,
+    "other": 10.1
+   },
+   "formal": 43081,
+   "enrolment": 55541,
+   "countedPct": 97.95,
+   "winner": {
+    "party": "LP",
+    "name": "OVEREND, Jim"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 56.22
+    },
+    {
+     "party": "ALP",
+     "pct": 43.78
+    }
+   ],
+   "margin": 6.22,
+   "dop": true
+  },
+  {
+   "name": "Hastings",
+   "fp": {
+    "alp": 17.7,
+    "coal": 34.4,
+    "grn": 11.7,
+    "ind": 0.9,
+    "on": 29.8,
+    "other": 5.4
+   },
+   "formal": 44747,
+   "enrolment": 50849,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "SCHIEFLER, Frank"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 64.93
+    },
+    {
+     "party": "ON",
+     "pct": 35.07
+    }
+   ],
+   "margin": 14.93,
+   "dop": true
+  },
+  {
+   "name": "Hawthorn",
+   "fp": {
+    "alp": 7.5,
+    "coal": 48.2,
+    "grn": 11.1,
+    "ind": 23.8,
+    "on": 5.5,
+    "other": 3.9
+   },
+   "formal": 46895,
+   "enrolment": 51920,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "PESUTTO, John"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 57.25
+    },
+    {
+     "party": "IND",
+     "pct": 42.75
+    }
+   ],
+   "margin": 7.25,
+   "dop": true
+  },
+  {
+   "name": "Ivanhoe",
+   "fp": {
+    "alp": 21.1,
+    "coal": 35.8,
+    "grn": 19.5,
+    "ind": 6.1,
+    "on": 10.5,
+    "other": 7.1
+   },
+   "formal": 43632,
+   "enrolment": 50245,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "LOPEZ RIOS, Oscar"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 51.21
+    },
+    {
+     "party": "GRN",
+     "pct": 48.79
+    }
+   ],
+   "margin": 1.21,
+   "dop": true
+  },
+  {
+   "name": "Kalkallo",
+   "fp": {
+    "alp": 21.2,
+    "coal": 32.4,
+    "grn": 10.6,
+    "ind": 2.8,
+    "on": 24.5,
+    "other": 8.4
+   },
+   "formal": 57330,
+   "enrolment": 70361,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "DADISHO, Eddie"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 58.73
+    },
+    {
+     "party": "ALP",
+     "pct": 41.27
+    }
+   ],
+   "margin": 8.73,
+   "provisional": [
+    "not yet declared"
+   ]
+  },
+  {
+   "name": "Kew",
+   "fp": {
+    "alp": 6.4,
+    "coal": 54.4,
+    "grn": 8.0,
+    "ind": 22.1,
+    "on": 5.5,
+    "other": 3.6
+   },
+   "formal": 45145,
+   "enrolment": 51115,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "WILSON, Jess"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 63.65
+    },
+    {
+     "party": "IND",
+     "pct": 36.35
+    }
+   ],
+   "margin": 13.65,
+   "dop": true,
+   "declared": "LP"
+  },
+  {
+   "name": "Kororoit",
+   "fp": {
+    "alp": 26.2,
+    "coal": 27.4,
+    "grn": 10.7,
+    "ind": 0.0,
+    "on": 21.3,
+    "other": 14.4
+   },
+   "formal": 50752,
+   "enrolment": 61816,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "CHAKOMA, Jack"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 56.18
+    },
+    {
+     "party": "ALP",
+     "pct": 43.82
+    }
+   ],
+   "margin": 6.18,
+   "provisional": [
+    "not yet declared"
+   ]
+  },
+  {
+   "name": "Lara",
+   "fp": {
+    "alp": 26.5,
+    "coal": 20.6,
+    "grn": 12.7,
+    "ind": 0.0,
+    "on": 31.0,
+    "other": 9.2
+   },
+   "formal": 43440,
+   "enrolment": 51659,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "ON",
+    "name": "SPYROS, Steven"
+   },
+   "tcp": [
+    {
+     "party": "ON",
+     "pct": 53.01
+    },
+    {
+     "party": "ALP",
+     "pct": 46.99
+    }
+   ],
+   "margin": 3.01,
+   "dop": true
+  },
+  {
+   "name": "Laverton",
+   "fp": {
+    "alp": 27.5,
+    "coal": 26.1,
+    "grn": 19.1,
+    "ind": 0.0,
+    "on": 14.8,
+    "other": 12.5
+   },
+   "formal": 45415,
+   "enrolment": 56046,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "ALP",
+    "name": "CONNOLLY, Sarah"
+   },
+   "tcp": [
+    {
+     "party": "ALP",
+     "pct": 53.3
+    },
+    {
+     "party": "LP",
+     "pct": 46.7
+    }
+   ],
+   "margin": 3.3,
+   "dop": true
+  },
+  {
+   "name": "Lowan",
+   "fp": {
+    "alp": 8.2,
+    "coal": 42.6,
+    "grn": 8.3,
+    "ind": 2.0,
+    "on": 33.6,
+    "other": 5.3
+   },
+   "formal": 44194,
+   "enrolment": 51035,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "NP",
+    "name": "KEALY, Emma"
+   },
+   "tcp": [
+    {
+     "party": "NP",
+     "pct": 61.49
+    },
+    {
+     "party": "ON",
+     "pct": 38.51
+    }
+   ],
+   "margin": 11.49,
+   "dop": true
+  },
+  {
+   "name": "Macedon",
+   "fp": {
+    "alp": 15.8,
+    "coal": 33.1,
+    "grn": 14.8,
+    "ind": 5.1,
+    "on": 22.1,
+    "other": 9.1
+   },
+   "formal": 45872,
+   "enrolment": 51446,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "KENDALL, Kate"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 61.0
+    },
+    {
+     "party": "ALP",
+     "pct": 39.0
+    }
+   ],
+   "margin": 11.0,
+   "provisional": [
+    "not yet declared"
+   ]
+  },
+  {
+   "name": "Malvern",
+   "fp": {
+    "alp": 9.3,
+    "coal": 59.9,
+    "grn": 14.7,
+    "ind": 5.8,
+    "on": 6.5,
+    "other": 3.7
+   },
+   "formal": 43845,
+   "enrolment": 49058,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "HAMER, Amelia"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 69.52
+    },
+    {
+     "party": "GRN",
+     "pct": 30.48
+    }
+   ],
+   "margin": 19.52,
+   "dop": true,
+   "declared": "LP"
+  },
+  {
+   "name": "Melbourne",
+   "fp": {
+    "alp": 16.4,
+    "coal": 22.0,
+    "grn": 38.1,
+    "ind": 2.4,
+    "on": 6.8,
+    "other": 14.3
+   },
+   "formal": 47176,
+   "enrolment": 57336,
+   "countedPct": 97.93,
+   "winner": {
+    "party": "GRN",
+    "name": "SANDELL, Ellen"
+   },
+   "tcp": [
+    {
+     "party": "GRN",
+     "pct": 67.63
+    },
+    {
+     "party": "LP",
+     "pct": 32.37
+    }
+   ],
+   "margin": 17.63,
+   "dop": true
+  },
+  {
+   "name": "Melton",
+   "fp": {
+    "alp": 19.7,
+    "coal": 26.7,
+    "grn": 11.3,
+    "ind": 2.8,
+    "on": 30.6,
+    "other": 9.0
+   },
+   "formal": 47515,
+   "enrolment": 60210,
+   "countedPct": 99.3,
+   "winner": {
+    "party": "LP",
+    "name": "BINGHAM, Jarrod"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 60.65
+    },
+    {
+     "party": "ON",
+     "pct": 39.35
+    }
+   ],
+   "margin": 10.65,
+   "dop": true
+  },
+  {
+   "name": "Mildura",
+   "fp": {
+    "alp": 6.2,
+    "coal": 43.0,
+    "grn": 7.5,
+    "ind": 0.0,
+    "on": 39.0,
+    "other": 4.3
+   },
+   "formal": 40212,
+   "enrolment": 48557,
+   "countedPct": 99.67,
+   "winner": {
+    "party": "NP",
+    "name": "BENHAM, Jade"
+   },
+   "tcp": [
+    {
+     "party": "NP",
+     "pct": 56.96
+    },
+    {
+     "party": "ON",
+     "pct": 43.04
+    }
+   ],
+   "margin": 6.96,
+   "dop": true
+  },
+  {
+   "name": "Mill Park",
+   "fp": {
+    "alp": 23.2,
+    "coal": 29.6,
+    "grn": 11.2,
+    "ind": 0.8,
+    "on": 27.1,
+    "other": 8.2
+   },
+   "formal": 40386,
+   "enrolment": 48297,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "DRYSDALE, Joel"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 60.43
+    },
+    {
+     "party": "ALP",
+     "pct": 39.57
+    }
+   ],
+   "margin": 10.43,
+   "dop": true
+  },
+  {
+   "name": "Monbulk",
+   "fp": {
+    "alp": 20.1,
+    "coal": 29.5,
+    "grn": 19.1,
+    "ind": 0.0,
+    "on": 22.0,
+    "other": 9.3
+   },
+   "formal": 44711,
+   "enrolment": 50003,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "FITZMAURICE, Clare"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 53.91
+    },
+    {
+     "party": "GRN",
+     "pct": 46.09
+    }
+   ],
+   "margin": 3.91,
+   "dop": true
+  },
+  {
+   "name": "Mordialloc",
+   "fp": {
+    "alp": 21.1,
+    "coal": 42.9,
+    "grn": 14.5,
+    "ind": 0.0,
+    "on": 13.9,
+    "other": 7.5
+   },
+   "formal": 48417,
+   "enrolment": 54102,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "O'HALLORAN, Paul"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 61.74
+    },
+    {
+     "party": "ALP",
+     "pct": 38.26
+    }
+   ],
+   "margin": 11.74,
+   "dop": true
+  },
+  {
+   "name": "Mornington",
+   "fp": {
+    "alp": 10.4,
+    "coal": 51.8,
+    "grn": 10.7,
+    "ind": 9.3,
+    "on": 16.0,
+    "other": 1.8
+   },
+   "formal": 43948,
+   "enrolment": 50151,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "CREWTHER, Chris"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 71.43
+    },
+    {
+     "party": "GRN",
+     "pct": 28.57
+    }
+   ],
+   "margin": 21.43,
+   "dop": true,
+   "declared": "LP"
+  },
+  {
+   "name": "Morwell",
+   "fp": {
+    "alp": 14.3,
+    "coal": 29.4,
+    "grn": 9.3,
+    "ind": 0.0,
+    "on": 40.4,
+    "other": 6.6
+   },
+   "formal": 47131,
+   "enrolment": 55328,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "NP",
+    "name": "CAMERON, Martin"
+   },
+   "tcp": [
+    {
+     "party": "NP",
+     "pct": 55.12
+    },
+    {
+     "party": "ON",
+     "pct": 44.88
+    }
+   ],
+   "margin": 5.12,
+   "dop": true
+  },
+  {
+   "name": "Mulgrave",
+   "fp": {
+    "alp": 28.0,
+    "coal": 33.9,
+    "grn": 11.2,
+    "ind": 6.9,
+    "on": 14.7,
+    "other": 5.3
+   },
+   "formal": 40580,
+   "enrolment": 48090,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "TRAN, Charles"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 56.74
+    },
+    {
+     "party": "ALP",
+     "pct": 43.26
+    }
+   ],
+   "margin": 6.74,
+   "dop": true
+  },
+  {
+   "name": "Murray Plains",
+   "fp": {
+    "alp": 6.3,
+    "coal": 38.4,
+    "grn": 5.8,
+    "ind": 0.0,
+    "on": 44.2,
+    "other": 5.3
+   },
+   "formal": 41833,
+   "enrolment": 48371,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "NP",
+    "name": "HOSKING, Brett"
+   },
+   "tcp": [
+    {
+     "party": "NP",
+     "pct": 52.55
+    },
+    {
+     "party": "ON",
+     "pct": 47.45
+    }
+   ],
+   "margin": 2.55,
+   "dop": true
+  },
+  {
+   "name": "Narracan",
+   "fp": {
+    "alp": 9.7,
+    "coal": 35.4,
+    "grn": 10.1,
+    "ind": 0.0,
+    "on": 39.3,
+    "other": 5.5
+   },
+   "formal": 50251,
+   "enrolment": 55254,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "FARNHAM, Wayne"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 55.82
+    },
+    {
+     "party": "ON",
+     "pct": 44.18
+    }
+   ],
+   "margin": 5.82,
+   "dop": true
+  },
+  {
+   "name": "Narre Warren North",
+   "fp": {
+    "alp": 25.2,
+    "coal": 29.4,
+    "grn": 13.5,
+    "ind": 0.0,
+    "on": 23.8,
+    "other": 8.1
+   },
+   "formal": 45165,
+   "enrolment": 53493,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "NATHANIELSZ, Shemane"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 57.95
+    },
+    {
+     "party": "ALP",
+     "pct": 42.05
+    }
+   ],
+   "margin": 7.95,
+   "dop": true
+  },
+  {
+   "name": "Narre Warren South",
+   "fp": {
+    "alp": 27.3,
+    "coal": 26.1,
+    "grn": 14.3,
+    "ind": 3.6,
+    "on": 22.2,
+    "other": 6.4
+   },
+   "formal": 48319,
+   "enrolment": 57195,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "PETERSON, Norliah"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 52.36
+    },
+    {
+     "party": "ALP",
+     "pct": 47.64
+    }
+   ],
+   "margin": 2.36,
+   "dop": true
+  },
+  {
+   "name": "Nepean",
+   "fp": {
+    "alp": 9.3,
+    "coal": 45.6,
+    "grn": 14.0,
+    "ind": 7.6,
+    "on": 19.7,
+    "other": 3.9
+   },
+   "formal": 44518,
+   "enrolment": 51871,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "MARSH, Anthony"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 67.25
+    },
+    {
+     "party": "GRN",
+     "pct": 32.75
+    }
+   ],
+   "margin": 17.25,
+   "dop": true
+  },
+  {
+   "name": "Niddrie",
+   "fp": {
+    "alp": 22.2,
+    "coal": 38.8,
+    "grn": 9.4,
+    "ind": 1.0,
+    "on": 21.4,
+    "other": 7.3
+   },
+   "formal": 44689,
+   "enrolment": 52610,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "BYRNE, Samantha"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 63.71
+    },
+    {
+     "party": "ALP",
+     "pct": 36.29
+    }
+   ],
+   "margin": 13.71,
+   "dop": true
+  },
+  {
+   "name": "Northcote",
+   "fp": {
+    "alp": 23.0,
+    "coal": 15.9,
+    "grn": 36.9,
+    "ind": 0.8,
+    "on": 6.3,
+    "other": 17.1
+   },
+   "formal": 47136,
+   "enrolment": 53893,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "GRN",
+    "name": "GOME, Campbell"
+   },
+   "tcp": [
+    {
+     "party": "GRN",
+     "pct": 60.52
+    },
+    {
+     "party": "ALP",
+     "pct": 39.48
+    }
+   ],
+   "margin": 10.52,
+   "provisional": [
+    "not yet declared"
+   ]
+  },
+  {
+   "name": "Oakleigh",
+   "fp": {
+    "alp": 25.3,
+    "coal": 35.4,
+    "grn": 0.0,
+    "ind": 0.0,
+    "on": 12.9,
+    "other": 26.5
+   },
+   "formal": 48321,
+   "enrolment": 54228,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "JUNG, Martin"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 52.25
+    },
+    {
+     "party": "ALP",
+     "pct": 47.75
+    }
+   ],
+   "margin": 2.25,
+   "dop": true
+  },
+  {
+   "name": "Ovens Valley",
+   "fp": {
+    "alp": 5.4,
+    "coal": 34.6,
+    "grn": 4.8,
+    "ind": 20.3,
+    "on": 29.3,
+    "other": 5.5
+   },
+   "formal": 42082,
+   "enrolment": 49586,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "NP",
+    "name": "McCURDY, Tim"
+   },
+   "tcp": [
+    {
+     "party": "NP",
+     "pct": 63.68
+    },
+    {
+     "party": "ON",
+     "pct": 36.32
+    }
+   ],
+   "margin": 13.68,
+   "dop": true
+  },
+  {
+   "name": "Pakenham",
+   "fp": {
+    "alp": 13.9,
+    "coal": 32.5,
+    "grn": 12.5,
+    "ind": 3.1,
+    "on": 32.3,
+    "other": 5.7
+   },
+   "formal": 47659,
+   "enrolment": 55910,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "DYSON, Radmila"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 61.87
+    },
+    {
+     "party": "ON",
+     "pct": 38.13
+    }
+   ],
+   "margin": 11.87,
+   "dop": true
+  },
+  {
+   "name": "Pascoe Vale",
+   "fp": {
+    "alp": 22.6,
+    "coal": 19.0,
+    "grn": 29.5,
+    "ind": 0.0,
+    "on": 12.6,
+    "other": 16.2
+   },
+   "formal": 44810,
+   "enrolment": 52169,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "GRN",
+    "name": "PANOPOULOS, Angelica"
+   },
+   "tcp": [
+    {
+     "party": "GRN",
+     "pct": 56.5
+    },
+    {
+     "party": "ALP",
+     "pct": 43.5
+    }
+   ],
+   "margin": 6.5,
+   "provisional": [
+    "not yet declared"
+   ]
+  },
+  {
+   "name": "Point Cook",
+   "fp": {
+    "alp": 25.4,
+    "coal": 31.3,
+    "grn": 11.0,
+    "ind": 0.0,
+    "on": 21.1,
+    "other": 11.1
+   },
+   "formal": 47726,
+   "enrolment": 55756,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "REDDY, Raja"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 55.48
+    },
+    {
+     "party": "ALP",
+     "pct": 44.52
+    }
+   ],
+   "margin": 5.48,
+   "dop": true
+  },
+  {
+   "name": "Polwarth",
+   "fp": {
+    "alp": 13.4,
+    "coal": 42.2,
+    "grn": 18.9,
+    "ind": 0.0,
+    "on": 20.6,
+    "other": 4.9
+   },
+   "formal": 48975,
+   "enrolment": 55081,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "RIORDAN, Richard"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 63.37
+    },
+    {
+     "party": "GRN",
+     "pct": 36.63
+    }
+   ],
+   "margin": 13.37,
+   "dop": true
+  },
+  {
+   "name": "Prahran",
+   "fp": {
+    "alp": 12.6,
+    "coal": 40.0,
+    "grn": 30.5,
+    "ind": 1.6,
+    "on": 7.2,
+    "other": 8.1
+   },
+   "formal": 40756,
+   "enrolment": 49678,
+   "countedPct": 99.53,
+   "winner": {
+    "party": "LP",
+    "name": "WESTAWAY, Rachel"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 50.88
+    },
+    {
+     "party": "GRN",
+     "pct": 49.12
+    }
+   ],
+   "margin": 0.88,
+   "dop": true
+  },
+  {
+   "name": "Preston",
+   "fp": {
+    "alp": 22.7,
+    "coal": 20.1,
+    "grn": 20.6,
+    "ind": 5.4,
+    "on": 13.2,
+    "other": 18.0
+   },
+   "formal": 43846,
+   "enrolment": 53545,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "GRN",
+    "name": "SANGARYA, Loki"
+   },
+   "tcp": [
+    {
+     "party": "GRN",
+     "pct": 61.34
+    },
+    {
+     "party": "LP",
+     "pct": 38.66
+    }
+   ],
+   "margin": 11.34,
+   "dop": true
+  },
+  {
+   "name": "Richmond",
+   "fp": {
+    "alp": 18.3,
+    "coal": 22.8,
+    "grn": 38.2,
+    "ind": 2.4,
+    "on": 6.0,
+    "other": 12.3
+   },
+   "formal": 41876,
+   "enrolment": 49900,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "GRN",
+    "name": "de VIETRI, Gabrielle"
+   },
+   "tcp": [
+    {
+     "party": "GRN",
+     "pct": 66.55
+    },
+    {
+     "party": "LP",
+     "pct": 33.45
+    }
+   ],
+   "margin": 16.55,
+   "dop": true
+  },
+  {
+   "name": "Ringwood",
+   "fp": {
+    "alp": 18.0,
+    "coal": 40.9,
+    "grn": 16.5,
+    "ind": 6.2,
+    "on": 11.1,
+    "other": 7.4
+   },
+   "formal": 48984,
+   "enrolment": 54911,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "McGOWAN, Nick"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 58.99
+    },
+    {
+     "party": "GRN",
+     "pct": 41.01
+    }
+   ],
+   "margin": 8.99,
+   "dop": true
+  },
+  {
+   "name": "Ripon",
+   "fp": {
+    "alp": 17.4,
+    "coal": 32.2,
+    "grn": 9.8,
+    "ind": 0.8,
+    "on": 32.8,
+    "other": 7.0
+   },
+   "formal": 45847,
+   "enrolment": 54525,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "READ, Megan"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 61.4
+    },
+    {
+     "party": "ON",
+     "pct": 38.6
+    }
+   ],
+   "margin": 11.4,
+   "estimated": true,
+   "provisional": [
+    "2CP removed by the VEC (final two unclear until the distribution of preferences)",
+    "final two estimated from primaries (LP v ON) using the model's default flows",
+    "not yet declared"
+   ]
+  },
+  {
+   "name": "Rowville",
+   "fp": {
+    "alp": 15.1,
+    "coal": 48.8,
+    "grn": 12.2,
+    "ind": 0.0,
+    "on": 18.1,
+    "other": 5.8
+   },
+   "formal": 45067,
+   "enrolment": 50564,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "WILLIAMS, Max"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 72.31
+    },
+    {
+     "party": "ALP",
+     "pct": 27.69
+    }
+   ],
+   "margin": 22.31,
+   "dop": true
+  },
+  {
+   "name": "Sandringham",
+   "fp": {
+    "alp": 14.3,
+    "coal": 54.7,
+    "grn": 17.0,
+    "ind": 0.0,
+    "on": 10.4,
+    "other": 3.7
+   },
+   "formal": 45718,
+   "enrolment": 49842,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "ROWSWELL, Brad"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 66.63
+    },
+    {
+     "party": "GRN",
+     "pct": 33.37
+    }
+   ],
+   "margin": 16.63,
+   "dop": true,
+   "declared": "LP"
+  },
+  {
+   "name": "Shepparton",
+   "fp": {
+    "alp": 5.9,
+    "coal": 43.7,
+    "grn": 4.4,
+    "ind": 11.4,
+    "on": 30.9,
+    "other": 3.7
+   },
+   "formal": 43546,
+   "enrolment": 52626,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "NP",
+    "name": "SALI, Shane"
+   },
+   "tcp": [
+    {
+     "party": "NP",
+     "pct": 64.38
+    },
+    {
+     "party": "ON",
+     "pct": 35.62
+    }
+   ],
+   "margin": 14.38,
+   "dop": true
+  },
+  {
+   "name": "South Barwon",
+   "fp": {
+    "alp": 17.2,
+    "coal": 34.0,
+    "grn": 18.7,
+    "ind": 5.4,
+    "on": 19.5,
+    "other": 5.1
+   },
+   "formal": 54318,
+   "enrolment": 61036,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "PETTIT, Libby"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 57.86
+    },
+    {
+     "party": "GRN",
+     "pct": 42.14
+    }
+   ],
+   "margin": 7.86,
+   "dop": true
+  },
+  {
+   "name": "South-West Coast",
+   "fp": {
+    "alp": 11.9,
+    "coal": 43.6,
+    "grn": 11.7,
+    "ind": 0.0,
+    "on": 27.9,
+    "other": 5.0
+   },
+   "formal": 49032,
+   "enrolment": 54428,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "BRITNELL, Roma"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 66.36
+    },
+    {
+     "party": "ON",
+     "pct": 33.64
+    }
+   ],
+   "margin": 16.36,
+   "dop": true
+  },
+  {
+   "name": "St Albans",
+   "fp": {
+    "alp": 29.8,
+    "coal": 25.9,
+    "grn": 12.0,
+    "ind": 0.7,
+    "on": 18.1,
+    "other": 13.5
+   },
+   "formal": 38073,
+   "enrolment": 47825,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "ALP",
+    "name": "SULEYMAN, Natalie"
+   },
+   "tcp": [
+    {
+     "party": "ALP",
+     "pct": 51.0
+    },
+    {
+     "party": "LP",
+     "pct": 49.0
+    }
+   ],
+   "margin": 1.0,
+   "dop": true
+  },
+  {
+   "name": "Sunbury",
+   "fp": {
+    "alp": 17.1,
+    "coal": 30.2,
+    "grn": 9.7,
+    "ind": 1.0,
+    "on": 30.6,
+    "other": 11.4
+   },
+   "formal": 44043,
+   "enrolment": 51664,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "COTTOM, Simmone"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 61.37
+    },
+    {
+     "party": "ON",
+     "pct": 38.63
+    }
+   ],
+   "margin": 11.37,
+   "dop": true
+  },
+  {
+   "name": "Sydenham",
+   "fp": {
+    "alp": 20.5,
+    "coal": 28.7,
+    "grn": 9.6,
+    "ind": 4.8,
+    "on": 26.1,
+    "other": 10.3
+   },
+   "formal": 53011,
+   "enrolment": 64794,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "MOUSSI, Nathalie"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 62.4
+    },
+    {
+     "party": "ALP",
+     "pct": 37.6
+    }
+   ],
+   "margin": 12.4,
+   "provisional": [
+    "not yet declared"
+   ]
+  },
+  {
+   "name": "Tarneit",
+   "fp": {
+    "alp": 21.9,
+    "coal": 28.6,
+    "grn": 15.7,
+    "ind": 2.5,
+    "on": 19.7,
+    "other": 11.8
+   },
+   "formal": 49258,
+   "enrolment": 60755,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "UPPARLAPALLE, Venkat Ram"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 54.62
+    },
+    {
+     "party": "ALP",
+     "pct": 45.38
+    }
+   ],
+   "margin": 4.62,
+   "dop": true
+  },
+  {
+   "name": "Thomastown",
+   "fp": {
+    "alp": 26.2,
+    "coal": 27.9,
+    "grn": 10.8,
+    "ind": 0.0,
+    "on": 21.2,
+    "other": 14.0
+   },
+   "formal": 47366,
+   "enrolment": 56190,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "STOJCEVSKI, Belinda"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 54.1
+    },
+    {
+     "party": "ALP",
+     "pct": 45.9
+    }
+   ],
+   "margin": 4.1,
+   "dop": true
+  },
+  {
+   "name": "Warrandyte",
+   "fp": {
+    "alp": 13.9,
+    "coal": 55.1,
+    "grn": 13.8,
+    "ind": 0.0,
+    "on": 13.1,
+    "other": 4.1
+   },
+   "formal": 47413,
+   "enrolment": 52068,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "WERNER, Nicole"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 71.09
+    },
+    {
+     "party": "GRN",
+     "pct": 28.91
+    }
+   ],
+   "margin": 21.09,
+   "dop": true,
+   "declared": "LP"
+  },
+  {
+   "name": "Wendouree",
+   "fp": {
+    "alp": 24.2,
+    "coal": 28.0,
+    "grn": 16.2,
+    "ind": 0.0,
+    "on": 23.3,
+    "other": 8.4
+   },
+   "formal": 46339,
+   "enrolment": 53581,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "RONAN, Gav"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 55.04
+    },
+    {
+     "party": "ALP",
+     "pct": 44.96
+    }
+   ],
+   "margin": 5.04,
+   "dop": true
+  },
+  {
+   "name": "Werribee",
+   "fp": {
+    "alp": 22.0,
+    "coal": 25.9,
+    "grn": 10.6,
+    "ind": 0.6,
+    "on": 23.5,
+    "other": 17.3
+   },
+   "formal": 52201,
+   "enrolment": 62801,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "CLARK, Reece"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 57.48
+    },
+    {
+     "party": "ALP",
+     "pct": 42.52
+    }
+   ],
+   "margin": 7.48,
+   "dop": true
+  },
+  {
+   "name": "Williamstown",
+   "fp": {
+    "alp": 21.1,
+    "coal": 21.8,
+    "grn": 17.2,
+    "ind": 7.6,
+    "on": 15.9,
+    "other": 16.5
+   },
+   "formal": 43243,
+   "enrolment": 50405,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "GRN",
+    "name": "HOCKING, Ben"
+   },
+   "tcp": [
+    {
+     "party": "GRN",
+     "pct": 57.03
+    },
+    {
+     "party": "LP",
+     "pct": 42.97
+    }
+   ],
+   "margin": 7.03,
+   "dop": true
+  },
+  {
+   "name": "Yan Yean",
+   "fp": {
+    "alp": 18.9,
+    "coal": 35.2,
+    "grn": 9.9,
+    "ind": 0.0,
+    "on": 29.1,
+    "other": 6.9
+   },
+   "formal": 49949,
+   "enrolment": 57294,
+   "countedPct": 100.0,
+   "winner": {
+    "party": "LP",
+    "name": "DOW, Amanda"
+   },
+   "tcp": [
+    {
+     "party": "LP",
+     "pct": 63.86
+    },
+    {
+     "party": "ALP",
+     "pct": 36.14
+    }
+   ],
+   "margin": 13.86,
+   "provisional": [
+    "not yet declared"
+   ]
+  }
+ ]
+}

@@ -19,13 +19,14 @@ import {
   computeModelledSeatsVic,
   computeVic2pp,
   getSeatGroup,
+  getParty,
   SEAT_BANDS,
   IN_PLAY_P,
   MODEL_PARAMS,
   SEATS,
   VIC_SEATS,
   FED_DEFAULT_PREF_FLOWS,
-  VIC_BASELINE_2022, VIC_DEFAULT_PREF_FLOWS, VIC_SEAT_FP_2022, VIC_SEAT_ON_FP,
+  VIC_BASELINE, VIC_DEFAULT_PREF_FLOWS, VIC_SEAT_FP_2026,
 } from "../App.jsx";
 
 const ZERO_SWINGS = { alp: 0, coal: 0, grn: 0, ind: 0, on: 0, teal: 0, other: 0 };
@@ -196,24 +197,26 @@ describe("computeSeatDistribution agrees with the analytic computeUncertainty", 
   });
 });
 
-describe("computeSeatDistribution — Victoria", () => {
-  const vicBaseline2pp = computeVic2pp(VIC_BASELINE_2022, VIC_DEFAULT_PREF_FLOWS, null);
+describe("computeSeatDistribution — Victoria (2026 baseline)", () => {
+  const vicBaseline2pp = computeVic2pp(VIC_BASELINE, VIC_DEFAULT_PREF_FLOWS, null);
   const vicModelled = computeModelledSeatsVic(
     VIC_SEATS, { alp: 0, coal: 0, grn: 0, ind: 0, on: 0 },
-    VIC_DEFAULT_PREF_FLOWS, true, null, vicBaseline2pp, null, VIC_SEAT_FP_2022,
-    VIC_SEAT_ON_FP, MODEL_PARAMS.onThresholdDefault,
+    VIC_DEFAULT_PREF_FLOWS, true, null, vicBaseline2pp, null, VIC_SEAT_FP_2026,
+    null, MODEL_PARAMS.onThresholdDefault, VIC_BASELINE,
   );
   const vicDist = computeSeatDistribution(vicModelled, 0, 1.5, false, 45);
+  const actual = {};
+  VIC_SEATS.forEach((s) => { const g = getParty(s.winner.party).group; actual[g] = (actual[g] || 0) + 1; });
 
-  it("covers the 88-seat chamber and brackets the 2022 tallies", () => {
+  it("covers the 88-seat chamber and brackets the 2026 tallies", () => {
     expect(vicDist.total).toBe(88);
     const meanSum = Object.values(vicDist.groups).reduce((s, g) => s + g.mean, 0);
     expect(Math.abs(meanSum - 88)).toBeLessThan(0.5);
-    // ALP 56 / Coalition 28 at zero swing must sit inside the simulated bands.
-    expect(vicDist.groups.alp.p05).toBeLessThanOrEqual(56);
-    expect(vicDist.groups.alp.p95).toBeGreaterThanOrEqual(56);
-    expect(vicDist.groups.coalition.p05).toBeLessThanOrEqual(28);
-    expect(vicDist.groups.coalition.p95).toBeGreaterThanOrEqual(28);
+    // Each party's zero-swing count must sit inside its simulated band.
+    for (const [g, n] of Object.entries(actual)) {
+      expect(vicDist.groups[g]?.p05 ?? 0, g).toBeLessThanOrEqual(n);
+      expect(vicDist.groups[g]?.p95 ?? 0, g).toBeGreaterThanOrEqual(n);
+    }
   });
 
   it("gives the Greens a non-degenerate range rather than a fixed count", () => {

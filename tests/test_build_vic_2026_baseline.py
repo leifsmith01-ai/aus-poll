@@ -23,7 +23,7 @@ def test_settled_seat_record():
     rec, problems = b.seat_record(seat("A", [("ALP", 40), ("LP", 35), ("GRN", 15), ("ON", 10)],
                                        {"ALP": 55, "LP": 45}, elected="ALP"))
     assert problems == []
-    assert rec["winner"]["party"] == "ALP" and rec["margin"] == 10.0          # 55 - 45
+    assert rec["winner"]["party"] == "ALP" and rec["margin"] == 5.0           # 55 - 50
     assert rec["tcp"] == [{"party": "ALP", "pct": 55.0}, {"party": "LP", "pct": 45.0}]
     assert rec["fp"] == {"alp": 40.0, "coal": 35.0, "grn": 15.0, "ind": 0.0, "on": 10.0, "other": 0.0}
 
