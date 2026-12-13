@@ -363,6 +363,13 @@ def build_seat(vc_html: str, tcp_html: str | None, url: str = "", *, now_iso: st
                                    name=name, reveal=reveal, seed=seed)
     if tcp is None and district_html and reveal is None:
         tcp, tcp_state = summary_tcp(district_html, by_name, exp_total, formal, total)
+    # The VEC's completed distribution of preferences is the actual result: it replaces
+    # the indicative 2CP (which may even have had the wrong final two).
+    dop = dop_result(district_html, by_name) if district_html and reveal is None else None
+    if dop:
+        if tcp and tcp.get("flow") and set(tcp.get("pair", [])) == set(dop["pair"]):
+            dop["flow"] = tcp["flow"]                  # keep the booth flows when they agree
+        tcp, tcp_state = dop, "final"
 
     elected = None
     if summary["elected"] and reveal is None:
@@ -418,6 +425,44 @@ def district_parties(district_html) -> dict:
         if out:
             return out
     return {}
+
+
+def dop_result(district_html, fp_by_name):
+    """The final two after the VEC's full distribution of preferences, from the district
+    page's "Preference distribution results" table (Candidate | Party | Votes after
+    distribution | % votes). None until the VEC publishes it."""
+    p = _TableParser()
+    p.feed(district_html)
+    for rows in p.tables:
+        if not rows:
+            continue
+        head = [" ".join(_clean(c)).lower() for c in rows[0]]
+        vi = next((k for k, h in enumerate(head) if h.startswith("votes after distribution")), None)
+        if vi is None or "candidate" not in head:
+            continue
+        ci = head.index("candidate")
+        found = []
+        for r in rows[1:]:
+            cells = [" ".join(_clean(c)) for c in r]
+            if len(cells) <= max(ci, vi):
+                continue
+            hit = fp_by_name.get(_norm_name(cells[ci]))
+            v = _num(cells[vi])
+            if hit is None or v is None:
+                return None
+            found.append((hit[1]["party"], hit[1]["name"], v))
+        tot = sum(v for _, _, v in found)
+        if len(found) != 2 or len({f[0] for f in found}) != 2 or tot <= 0:
+            return None
+        return {
+            "pair": [f[0] for f in found],
+            "names": {f[0]: f[1] for f in found},
+            "votes": {f[0]: f[2] for f in found},
+            "pct": {f[0]: round(100.0 * f[2] / tot, 2) for f in found},
+            "countedPct": 100.0,
+            "source": "distribution-of-preferences",
+        }
+    return None
 
 
 def summary_tcp(district_html, fp_by_name, exp_total, formal, total):

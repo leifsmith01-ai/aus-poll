@@ -167,7 +167,14 @@ cd webapp && npm test             # baseline-alignment suite (vitest)
 The vitest suite (`webapp/src/__tests__/baseline-alignment.test.jsx`) asserts
 that every model at zero swing reproduces the actual election result — no seat
 flips and the documented tallies hold (federal 2025 ALP 94, VIC 2022 ALP 56 /
-Coalition 28, NSW 2023 ALP 45, QLD 2024 LNP 52, WA 2025 ALP 46). Run it after
+Coalition 28, NSW 2023 ALP 45, QLD 2024 LNP 52, WA 2025 ALP 46).
+The Victoria model's baseline is the **2026** result (`webapp/src/data/vic_2026_results.js`,
+built by `scripts/build_vic_2026_baseline.py` from a VEC website scrape; seats marked
+`provisional` had no final distribution of preferences when it was built). The 2022 model
+(`VIC_SEATS_2022`, `VIC_BASELINE_2022`) is kept for the poll-consistency/ON suites, the Live
+tab's polls benchmark and the Legislative Council projection. Refresh the 2026 data with
+`python scripts/fetch_live_vec_web.py --out X` then
+`python scripts/build_vic_2026_baseline.py X --allow-provisional --js webapp/src/data/vic_2026_results.js`. Run it after
 ANY change to the model functions, calibration constants, seat data, or
 `state_seat_fp.js`; the Pages deploy workflow runs it as a gate.
 

@@ -383,3 +383,19 @@ def test_hyphenated_surname_is_rejoined_and_its_party_taken_from_the_district_pa
     assert parties[web._norm_name("MATTHEWS-WARD, Kathleen")] == "Australian Labor Party"
     assert parties[web._norm_name("EL YOUSSEF, Mohamad")] == ""
     assert web.district_parties(None) == {}
+
+
+def test_final_distribution_of_preferences_table():
+    html = """<table><tr><th>Candidate</th><th>Party</th><th>Votes after distribution</th>
+    <th>% votes</th></tr>
+    <tr><td>SMITH, Jane</td><td>Liberal</td><td>24,000</td><td>60.00</td></tr>
+    <tr><td>JONES-BROWN, Ali</td><td>Labor</td><td>16,000</td><td>40.00</td></tr></table>"""
+    by_name = {web._norm_name("SMITH, Jane"): (0, {"party": "LP", "name": "SMITH, Jane"}),
+               web._norm_name("JONES-BROWN, Ali"): (1, {"party": "ALP", "name": "JONES-BROWN, Ali"})}
+    r = web.dop_result(html, by_name)
+    assert r["pair"] == ["LP", "ALP"]
+    assert r["pct"] == {"LP": 60.0, "ALP": 40.0}
+    assert r["source"] == "distribution-of-preferences" and r["countedPct"] == 100.0
+    # Not published yet, or a name that doesn't match the first preferences: no result.
+    assert web.dop_result("<table><tr><th>Candidate</th></tr></table>", by_name) is None
+    assert web.dop_result(html.replace("SMITH", "NOBODY"), by_name) is None

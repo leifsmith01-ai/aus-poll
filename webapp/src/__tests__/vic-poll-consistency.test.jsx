@@ -25,7 +25,7 @@ import {
   normalizeStatePoll,
   statePollAverage,
   MODEL_PARAMS,
-  VIC_SEATS,
+  VIC_SEATS_2022 as VIC_SEATS,
   VIC_BASELINE_2022,
   VIC_DEFAULT_PREF_FLOWS,
   VIC_SEAT_FP_2022,
@@ -89,7 +89,7 @@ describe("VIC seat engine agrees with the primaries it was given", () => {
   const baseline2pp = computeVic2pp(VIC_BASELINE_2022, FLOWS, null);
   const modelled = computeModelledSeatsVic(
     VIC_SEATS, swings, FLOWS, true, null, baseline2pp, null,
-    VIC_SEAT_FP_2022, VIC_SEAT_ON_FP, MODEL_PARAMS.onThresholdDefault,
+    VIC_SEAT_FP_2022, VIC_SEAT_ON_FP, MODEL_PARAMS.onThresholdDefault, VIC_BASELINE_2022,
   );
 
   // The 2PP the seat engine internally swings on: it rebuilds the statewide primaries

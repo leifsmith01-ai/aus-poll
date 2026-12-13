@@ -21,9 +21,10 @@ import {
   getSeatGroup,
   MODEL_PARAMS,
   SEATS,
-  VIC_SEATS, NSW_SEATS, QLD_SEATS, WA_SEATS, SA_SEATS, NT_SEATS,
+  VIC_SEATS_2022, VIC_SEATS, NSW_SEATS, QLD_SEATS, WA_SEATS, SA_SEATS, NT_SEATS,
   FED_DEFAULT_PREF_FLOWS,
   VIC_BASELINE_2022, VIC_DEFAULT_PREF_FLOWS, VIC_SEAT_FP_2022, VIC_SEAT_ON_FP,
+  VIC_BASELINE, VIC_SEAT_FP_2026, VIC_PROVISIONAL_SEATS,
   NSW_BL, NSW_COAL, NSW_DEFAULT_FLOWS, NSW_SEAT_ON_FP_2023,
   NSW_SEAT_PREF_FLOWS_2023, NSW_DISTRICT_REGION, NSW_REGION_SWING_MULT, NSW_SEAT_FP_2023,
   QLD_BL, QLD_COAL, QLD_DEFAULT_FLOWS, QLD_SEAT_ON_FP_2024,
@@ -95,9 +96,9 @@ describe("federal model at zero swing reproduces the 2025 result", () => {
 describe("VIC model at zero swing reproduces the 2022 result", () => {
   const baseline2pp = computeVic2pp(VIC_BASELINE_2022, VIC_DEFAULT_PREF_FLOWS, null);
   const modelled = computeModelledSeatsVic(
-    VIC_SEATS, { alp: 0, coal: 0, grn: 0, ind: 0, on: 0 },
+    VIC_SEATS_2022, { alp: 0, coal: 0, grn: 0, ind: 0, on: 0 },
     VIC_DEFAULT_PREF_FLOWS, true, null, baseline2pp, null, VIC_SEAT_FP_2022,
-    VIC_SEAT_ON_FP, MODEL_PARAMS.onThresholdDefault,
+    VIC_SEAT_ON_FP, MODEL_PARAMS.onThresholdDefault, VIC_BASELINE_2022,
   );
 
   it("does not flip any seat", () => {
@@ -106,7 +107,7 @@ describe("VIC model at zero swing reproduces the 2022 result", () => {
 
   it("matches the actual 2022 tallies (ALP 56 / Coalition 28 / GRN 4)", () => {
     const t = projectedTally(modelled);
-    expect(t).toEqual(baselineTally(VIC_SEATS));
+    expect(t).toEqual(baselineTally(VIC_SEATS_2022));
     expect(t.alp).toBe(56);
     expect(t.coalition).toBe(28);
     expect(t.greens).toBe(4);
@@ -121,6 +122,55 @@ describe("VIC model at zero swing reproduces the 2022 result", () => {
     const fps = Object.values(VIC_SEAT_FP_2022);
     const avgMajor = fps.reduce((a, fp) => a + fp.alp + fp.coal, 0) / fps.length;
     expect(avgMajor).toBeGreaterThan(50);
+  });
+});
+
+describe("VIC model at zero swing reproduces the 2026 result (the dashboard's baseline)", () => {
+  const baseline2pp = computeVic2pp(VIC_BASELINE, VIC_DEFAULT_PREF_FLOWS, null);
+  const ZERO = { alp: 0, coal: 0, grn: 0, ind: 0, on: 0 };
+  const run = (swings, regional = true) => computeModelledSeatsVic(
+    VIC_SEATS, { ...ZERO, ...swings }, VIC_DEFAULT_PREF_FLOWS, regional, null, baseline2pp, null,
+    VIC_SEAT_FP_2026, null, MODEL_PARAMS.onThresholdDefault, VIC_BASELINE,
+  );
+  const modelled = run({});
+
+  it("does not flip any seat", () => {
+    expectNoChanges(modelled, "VIC 2026");
+  });
+
+  it("reproduces the 2026 tallies (Coalition majority, Labor in single digits)", () => {
+    const t = projectedTally(modelled);
+    expect(t).toEqual(baselineTally(VIC_SEATS));
+    expect(t.coalition).toBeGreaterThanOrEqual(45);
+    expect(t.alp).toBeLessThan(10);
+  });
+
+  it("has a per-seat FP baseline with a One Nation primary for all 88 districts", () => {
+    expect(Object.keys(VIC_SEAT_FP_2026).length).toBe(88);
+    expect(VIC_SEATS.every((s) => VIC_SEAT_FP_2026[s.id]?.on != null)).toBe(true);
+    // Every seat's statewide-weighted ON share is in the right ballpark of the 20.5% result.
+    const mean = Object.values(VIC_SEAT_FP_2026).reduce((a, f) => a + f.on, 0) / 88;
+    expect(Math.abs(mean - VIC_BASELINE.on)).toBeLessThan(3);
+    expect(Array.isArray(VIC_PROVISIONAL_SEATS)).toBe(true);
+  });
+
+  it("moves every kind of final the 2026 result left, in the right direction", () => {
+    // Before the 2026 baseline the model only swung seats whose winner was listed first
+    // in an ALP/GRN/IND pair; Liberal-v-Green, Nationals-v-One Nation and the like were
+    // frozen. A Coalition primary drop must now cut the Coalition's margin wherever it
+    // is in the final, whichever party it faces.
+    // No ON swing: a rising ON can legitimately promote ON into a final (a different race).
+    const down = run({ coal: -6, alp: 3, grn: 3 });
+    const coalSeats = modelled.filter((s) => ["LP", "NP"].includes(s.winner.party));
+    const kinds = new Set(coalSeats.map((s) => getParty(s.tcp[1].party).group));
+    expect(kinds.size).toBeGreaterThanOrEqual(3);              // ALP, Greens, One Nation finals at least
+    const coalShare = (x) => (x.modelled.winnerGroup === "coalition" ? x.modelled.winnerPct : 100 - x.modelled.winnerPct);
+    for (const s of coalSeats) {
+      const after = down.find((x) => x.id === s.id);
+      expect(coalShare(after), s.name).toBeLessThan(coalShare(s));
+    }
+    // ...and a big enough fall costs the Coalition seats.
+    expect(projectedTally(down).coalition).toBeLessThan(projectedTally(modelled).coalition);
   });
 });
 

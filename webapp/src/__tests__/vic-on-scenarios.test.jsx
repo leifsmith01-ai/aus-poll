@@ -18,7 +18,7 @@ import {
   extraCoalCutFor,
   getParty,
   MODEL_PARAMS,
-  VIC_SEATS,
+  VIC_SEATS_2022 as VIC_SEATS,
   VIC_BASELINE_2022,
   VIC_DEFAULT_PREF_FLOWS,
   VIC_SEAT_FP_2022,
@@ -32,7 +32,7 @@ function runVic(swings, { onTcp = null, overrides = null } = {}) {
   return computeModelledSeatsVic(
     VIC_SEATS, { ...ZERO, ...swings },
     VIC_DEFAULT_PREF_FLOWS, true, onTcp, BASELINE_2PP, overrides, VIC_SEAT_FP_2022,
-    VIC_SEAT_ON_FP, MODEL_PARAMS.onThresholdDefault,
+    VIC_SEAT_ON_FP, MODEL_PARAMS.onThresholdDefault, VIC_BASELINE_2022,
   );
 }
 
