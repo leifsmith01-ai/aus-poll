@@ -239,7 +239,19 @@
       "on": 23.0,
       "tpp": 43.0,
       "n": 1200
+    },
+    {
+      "scope": "QLD",
+      "pollster": "Resolve Strategic",
+      "date": "2026-12-15",
+      "alp": 22.0,
+      "lnp": 33.0,
+      "grn": 11.0,
+      "ind": 7.0,
+      "on": 21.0,
+      "tpp": null,
+      "n": 868
     }
   ],
-  "retrieved": "2026-12-07"
+  "retrieved": "2026-12-14"
 }

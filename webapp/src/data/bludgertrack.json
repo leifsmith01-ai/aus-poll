@@ -1,7 +1,7 @@
 {
   "source": "BludgerTrack (pollbludger.net)",
   "url": "https://www.pollbludger.net/fed2028/bludgertrack/xml/current.xml",
-  "retrieved": "2026-12-07",
+  "retrieved": "2026-12-14",
   "note": "NAT scope polls only. tpp=null means not reported by pollster. n=sample size (approx for some pollsters).",
   "polls": [
     {
@@ -3019,6 +3019,54 @@
       "teal": 0.0,
       "tpp": 50.0,
       "n": 1555
+    },
+    {
+      "scope": "NAT",
+      "pollster": "RedBridge Group",
+      "date": "2026-12-03",
+      "alp": 25.0,
+      "coal": 25.0,
+      "grn": 14.0,
+      "on": 28.0,
+      "teal": 0.0,
+      "tpp": null,
+      "n": 3007
+    },
+    {
+      "scope": "NAT",
+      "pollster": "Resolve Strategic",
+      "date": "2026-12-05",
+      "alp": 25.0,
+      "coal": 26.0,
+      "grn": 12.0,
+      "on": 26.0,
+      "teal": 0.0,
+      "tpp": null,
+      "n": 2250
+    },
+    {
+      "scope": "NAT",
+      "pollster": "Newspoll",
+      "date": "2026-12-10",
+      "alp": 25.0,
+      "coal": 26.0,
+      "grn": 15.0,
+      "on": 26.0,
+      "teal": 0.0,
+      "tpp": null,
+      "n": 1232
+    },
+    {
+      "scope": "NAT",
+      "pollster": "Roy Morgan",
+      "date": "2026-12-13",
+      "alp": 22.5,
+      "coal": 27.5,
+      "grn": 16.0,
+      "on": 23.0,
+      "teal": 0.0,
+      "tpp": 49.0,
+      "n": 2714
     }
   ]
 }
