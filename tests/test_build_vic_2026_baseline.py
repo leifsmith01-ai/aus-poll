@@ -52,3 +52,13 @@ def test_refuses_to_write_until_every_seat_is_settled(tmp_path):
     d = json.loads(out.read_text())
     assert d["final"] is True and d["seat_tally"] == {"ALP": 87, "LP": 1}
     assert d["statewide_fp"]["coal"] > 0
+
+
+def test_distributed_but_undeclared_seat_stays_provisional():
+    s = {"name": "X", "tcpState": "final", "elected": None,
+         "fp": [{"party": "LP", "votes": 60}, {"party": "ALP", "votes": 40}],
+         "tcp": {"pair": ["LP", "ALP"], "names": {"LP": "A", "ALP": "B"},
+                 "votes": {"LP": 55, "ALP": 45}, "pct": {"LP": 55.0, "ALP": 45.0}}}
+    rec, p = b.seat_record(s)
+    assert rec["winner"]["party"] == "LP"
+    assert any("not yet declared" in x for x in p)

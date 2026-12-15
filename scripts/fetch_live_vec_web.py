@@ -480,7 +480,12 @@ def summary_tcp(district_html, fp_by_name, exp_total, formal, total):
         if not any("preferred votes" in h for h in head) or "candidate" not in head:
             continue
         ci = head.index("candidate")
-        vi = next(k for k, h in enumerate(head) if h.startswith("preferred votes"))
+        vi = next((k for k, h in enumerate(head) if h.startswith("preferred votes")), None)
+        if vi is None:
+            # A layout without a plain vote-count column (seen 16 Dec 2026, during the
+            # VEC's rechecks): not the 2CP summary table this parser reads.
+            print(f"  note: skipped a 2CP table with columns {head}", file=sys.stderr)
+            continue
         found = []
         for r in rows[1:]:
             cells = [" ".join(_clean(c)) for c in r]
