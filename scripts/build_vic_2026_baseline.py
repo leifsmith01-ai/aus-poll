@@ -121,9 +121,10 @@ def seat_record(s: dict) -> tuple[dict, list[str]]:
         if not problems:
             problems.append("no 2CP count")
 
-    # A declared member overrides the indicative 2CP; flag any disagreement. A completed
-    # distribution of preferences (tcpState "final") is the result even before the
-    # formal declaration.
+    # A declared member overrides the indicative 2CP; flag any disagreement. Until the
+    # declaration a seat stays provisional even with a completed distribution of
+    # preferences (tcpState "final"): in Dec 2026 the VEC rechecked votes in six seats
+    # after publishing their distributions.
     if s.get("tcpState") == "final" and rec.get("winner"):
         rec["dop"] = True
     if s.get("elected"):
@@ -131,7 +132,9 @@ def seat_record(s: dict) -> tuple[dict, list[str]]:
         if rec.get("winner") and rec["winner"]["party"] != elected:
             problems.append(f"declared {elected} but the 2CP leader is {rec['winner']['party']}")
         rec["declared"] = elected
-    elif not rec.get("dop"):
+    elif rec.get("dop"):
+        problems.append("preferences distributed but not yet declared (the VEC may still recheck)")
+    else:
         problems.append("not yet declared")
     return rec, problems
 

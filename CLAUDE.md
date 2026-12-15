@@ -170,7 +170,8 @@ flips and the documented tallies hold (federal 2025 ALP 94, VIC 2022 ALP 56 /
 Coalition 28, NSW 2023 ALP 45, QLD 2024 LNP 52, WA 2025 ALP 46).
 The Victoria model's baseline is the **2026** result (`webapp/src/data/vic_2026_results.js`,
 built by `scripts/build_vic_2026_baseline.py` from a VEC website scrape; seats marked
-`provisional` had no final distribution of preferences when it was built). The 2022 model
+`provisional` were not yet declared by the VEC when it was built, even if their
+distribution of preferences was published). The 2022 model
 (`VIC_SEATS_2022`, `VIC_BASELINE_2022`) is kept for the poll-consistency/ON suites, the Live
 tab's polls benchmark and the Legislative Council projection. Refresh the 2026 data with
 `python scripts/fetch_live_vec_web.py --out X` then

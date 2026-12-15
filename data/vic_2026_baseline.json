@@ -2,7 +2,7 @@
  "election": "vic_2026",
  "date": "28 November 2026",
  "source": "Victorian Electoral Commission results website, \u00a9 Victorian Electoral Commission, CC BY 4.0",
- "asAt": "2026-12-13T21:45:46+00:00",
+ "asAt": "2026-12-15T22:04:08+00:00",
  "final": false,
  "statewide_fp": {
   "alp": 17.9,
@@ -48,7 +48,8 @@
     }
    ],
    "margin": 2.08,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Ashwood",
@@ -78,7 +79,8 @@
     }
    ],
    "margin": 10.62,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Bass",
@@ -108,7 +110,8 @@
     }
    ],
    "margin": 12.52,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Bayswater",
@@ -138,7 +141,8 @@
     }
    ],
    "margin": 12.71,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Bellarine",
@@ -168,7 +172,8 @@
     }
    ],
    "margin": 9.2,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Benambra",
@@ -198,7 +203,8 @@
     }
    ],
    "margin": 0.13,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Bendigo East",
@@ -228,7 +234,8 @@
     }
    ],
    "margin": 16.66,
-   "dop": true
+   "dop": true,
+   "declared": "NP"
   },
   {
    "name": "Bendigo West",
@@ -258,7 +265,8 @@
     }
    ],
    "margin": 4.53,
-   "dop": true
+   "dop": true,
+   "declared": "NP"
   },
   {
    "name": "Bentleigh",
@@ -288,7 +296,8 @@
     }
    ],
    "margin": 11.86,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Berwick",
@@ -318,7 +327,8 @@
     }
    ],
    "margin": 21.47,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Box Hill",
@@ -348,7 +358,8 @@
     }
    ],
    "margin": 7.5,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Brighton",
@@ -409,7 +420,8 @@
     }
    ],
    "margin": 5.51,
-   "dop": true
+   "dop": true,
+   "declared": "GRN"
   },
   {
    "name": "Brunswick",
@@ -439,7 +451,8 @@
     }
    ],
    "margin": 15.61,
-   "dop": true
+   "dop": true,
+   "declared": "GRN"
   },
   {
    "name": "Bulleen",
@@ -500,7 +513,8 @@
     }
    ],
    "margin": 5.51,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Carrum",
@@ -530,7 +544,8 @@
     }
    ],
    "margin": 10.57,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Caulfield",
@@ -591,7 +606,8 @@
     }
    ],
    "margin": 3.39,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Cranbourne",
@@ -621,7 +637,8 @@
     }
    ],
    "margin": 9.62,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Croydon",
@@ -651,7 +668,10 @@
     }
    ],
    "margin": 14.37,
-   "dop": true
+   "dop": true,
+   "provisional": [
+    "preferences distributed but not yet declared (the VEC may still recheck)"
+   ]
   },
   {
    "name": "Dandenong",
@@ -663,9 +683,9 @@
     "on": 17.1,
     "other": 6.8
    },
-   "formal": 42609,
+   "formal": 42603,
    "enrolment": 54251,
-   "countedPct": 99.42,
+   "countedPct": 99.41,
    "winner": {
     "party": "ALP",
     "name": "WILLIAMS, Gabrielle"
@@ -673,17 +693,16 @@
    "tcp": [
     {
      "party": "ALP",
-     "pct": 53.17
+     "pct": 53.22
     },
     {
      "party": "LP",
-     "pct": 46.83
+     "pct": 46.78
     }
    ],
-   "margin": 3.17,
-   "provisional": [
-    "not yet declared"
-   ]
+   "margin": 3.22,
+   "dop": true,
+   "declared": "ALP"
   },
   {
    "name": "Eildon",
@@ -713,7 +732,8 @@
     }
    ],
    "margin": 13.53,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Eltham",
@@ -743,7 +763,8 @@
     }
    ],
    "margin": 8.09,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Essendon",
@@ -773,7 +794,8 @@
     }
    ],
    "margin": 1.75,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Eureka",
@@ -803,7 +825,8 @@
     }
    ],
    "margin": 7.19,
-   "dop": true
+   "dop": true,
+   "declared": "ON"
   },
   {
    "name": "Euroa",
@@ -815,7 +838,7 @@
     "on": 33.8,
     "other": 5.7
    },
-   "formal": 46300,
+   "formal": 46304,
    "enrolment": 53147,
    "countedPct": 100.0,
    "winner": {
@@ -825,15 +848,16 @@
    "tcp": [
     {
      "party": "NP",
-     "pct": 62.64
+     "pct": 62.63
     },
     {
      "party": "ON",
-     "pct": 37.36
+     "pct": 37.37
     }
    ],
-   "margin": 12.64,
-   "dop": true
+   "margin": 12.63,
+   "dop": true,
+   "declared": "NP"
   },
   {
    "name": "Evelyn",
@@ -863,7 +887,8 @@
     }
    ],
    "margin": 19.71,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Footscray",
@@ -893,7 +918,8 @@
     }
    ],
    "margin": 15.57,
-   "dop": true
+   "dop": true,
+   "declared": "GRN"
   },
   {
    "name": "Frankston",
@@ -915,17 +941,16 @@
    "tcp": [
     {
      "party": "LP",
-     "pct": 57.92
+     "pct": 55.59
     },
     {
-     "party": "ALP",
-     "pct": 42.08
+     "party": "GRN",
+     "pct": 44.41
     }
    ],
-   "margin": 7.92,
-   "provisional": [
-    "not yet declared"
-   ]
+   "margin": 5.59,
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Geelong",
@@ -955,7 +980,8 @@
     }
    ],
    "margin": 4.57,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Gippsland East",
@@ -985,7 +1011,8 @@
     }
    ],
    "margin": 9.01,
-   "dop": true
+   "dop": true,
+   "declared": "NP"
   },
   {
    "name": "Gippsland South",
@@ -1015,7 +1042,8 @@
     }
    ],
    "margin": 11.68,
-   "dop": true
+   "dop": true,
+   "declared": "NP"
   },
   {
    "name": "Glen Waverley",
@@ -1045,7 +1073,8 @@
     }
    ],
    "margin": 13.51,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Greenvale",
@@ -1075,7 +1104,8 @@
     }
    ],
    "margin": 6.22,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Hastings",
@@ -1105,7 +1135,8 @@
     }
    ],
    "margin": 14.93,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Hawthorn",
@@ -1135,7 +1166,8 @@
     }
    ],
    "margin": 7.25,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Ivanhoe",
@@ -1165,19 +1197,20 @@
     }
    ],
    "margin": 1.21,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Kalkallo",
    "fp": {
-    "alp": 21.2,
-    "coal": 32.4,
+    "alp": 21.3,
+    "coal": 32.5,
     "grn": 10.6,
     "ind": 2.8,
     "on": 24.5,
     "other": 8.4
    },
-   "formal": 57330,
+   "formal": 57286,
    "enrolment": 70361,
    "countedPct": 100.0,
    "winner": {
@@ -1187,17 +1220,16 @@
    "tcp": [
     {
      "party": "LP",
-     "pct": 58.73
+     "pct": 61.47
     },
     {
      "party": "ALP",
-     "pct": 41.27
+     "pct": 38.53
     }
    ],
-   "margin": 8.73,
-   "provisional": [
-    "not yet declared"
-   ]
+   "margin": 11.47,
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Kew",
@@ -1240,7 +1272,7 @@
     "on": 21.3,
     "other": 14.4
    },
-   "formal": 50752,
+   "formal": 50684,
    "enrolment": 61816,
    "countedPct": 100.0,
    "winner": {
@@ -1250,16 +1282,17 @@
    "tcp": [
     {
      "party": "LP",
-     "pct": 56.18
+     "pct": 55.92
     },
     {
      "party": "ALP",
-     "pct": 43.82
+     "pct": 44.08
     }
    ],
-   "margin": 6.18,
+   "margin": 5.92,
+   "dop": true,
    "provisional": [
-    "not yet declared"
+    "preferences distributed but not yet declared (the VEC may still recheck)"
    ]
   },
   {
@@ -1290,7 +1323,8 @@
     }
    ],
    "margin": 3.01,
-   "dop": true
+   "dop": true,
+   "declared": "ON"
   },
   {
    "name": "Laverton",
@@ -1320,7 +1354,8 @@
     }
    ],
    "margin": 3.3,
-   "dop": true
+   "dop": true,
+   "declared": "ALP"
   },
   {
    "name": "Lowan",
@@ -1350,7 +1385,8 @@
     }
    ],
    "margin": 11.49,
-   "dop": true
+   "dop": true,
+   "declared": "NP"
   },
   {
    "name": "Macedon",
@@ -1362,7 +1398,7 @@
     "on": 22.1,
     "other": 9.1
    },
-   "formal": 45872,
+   "formal": 45839,
    "enrolment": 51446,
    "countedPct": 100.0,
    "winner": {
@@ -1372,17 +1408,16 @@
    "tcp": [
     {
      "party": "LP",
-     "pct": 61.0
+     "pct": 58.65
     },
     {
-     "party": "ALP",
-     "pct": 39.0
+     "party": "GRN",
+     "pct": 41.35
     }
    ],
-   "margin": 11.0,
-   "provisional": [
-    "not yet declared"
-   ]
+   "margin": 8.65,
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Malvern",
@@ -1443,21 +1478,22 @@
     }
    ],
    "margin": 17.63,
-   "dop": true
+   "dop": true,
+   "declared": "GRN"
   },
   {
    "name": "Melton",
    "fp": {
-    "alp": 19.7,
+    "alp": 19.6,
     "coal": 26.7,
     "grn": 11.3,
     "ind": 2.8,
     "on": 30.6,
     "other": 9.0
    },
-   "formal": 47515,
+   "formal": 47483,
    "enrolment": 60210,
-   "countedPct": 99.3,
+   "countedPct": 99.27,
    "winner": {
     "party": "LP",
     "name": "BINGHAM, Jarrod"
@@ -1465,27 +1501,28 @@
    "tcp": [
     {
      "party": "LP",
-     "pct": 60.65
+     "pct": 60.67
     },
     {
      "party": "ON",
-     "pct": 39.35
+     "pct": 39.33
     }
    ],
-   "margin": 10.65,
-   "dop": true
+   "margin": 10.67,
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Mildura",
    "fp": {
     "alp": 6.2,
-    "coal": 43.0,
+    "coal": 43.1,
     "grn": 7.5,
     "ind": 0.0,
-    "on": 39.0,
+    "on": 38.9,
     "other": 4.3
    },
-   "formal": 40212,
+   "formal": 40208,
    "enrolment": 48557,
    "countedPct": 99.67,
    "winner": {
@@ -1495,15 +1532,16 @@
    "tcp": [
     {
      "party": "NP",
-     "pct": 56.96
+     "pct": 57.0
     },
     {
      "party": "ON",
-     "pct": 43.04
+     "pct": 43.0
     }
    ],
-   "margin": 6.96,
-   "dop": true
+   "margin": 7.0,
+   "dop": true,
+   "declared": "NP"
   },
   {
    "name": "Mill Park",
@@ -1533,7 +1571,8 @@
     }
    ],
    "margin": 10.43,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Monbulk",
@@ -1563,7 +1602,8 @@
     }
    ],
    "margin": 3.91,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Mordialloc",
@@ -1593,7 +1633,8 @@
     }
    ],
    "margin": 11.74,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Mornington",
@@ -1654,7 +1695,8 @@
     }
    ],
    "margin": 5.12,
-   "dop": true
+   "dop": true,
+   "declared": "NP"
   },
   {
    "name": "Mulgrave",
@@ -1684,7 +1726,8 @@
     }
    ],
    "margin": 6.74,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Murray Plains",
@@ -1714,7 +1757,8 @@
     }
    ],
    "margin": 2.55,
-   "dop": true
+   "dop": true,
+   "declared": "NP"
   },
   {
    "name": "Narracan",
@@ -1744,7 +1788,8 @@
     }
    ],
    "margin": 5.82,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Narre Warren North",
@@ -1774,7 +1819,8 @@
     }
    ],
    "margin": 7.95,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Narre Warren South",
@@ -1804,7 +1850,8 @@
     }
    ],
    "margin": 2.36,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Nepean",
@@ -1834,7 +1881,8 @@
     }
    ],
    "margin": 17.25,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Niddrie",
@@ -1864,7 +1912,8 @@
     }
    ],
    "margin": 13.71,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Northcote",
@@ -1874,9 +1923,9 @@
     "grn": 36.9,
     "ind": 0.8,
     "on": 6.3,
-    "other": 17.1
+    "other": 17.0
    },
-   "formal": 47136,
+   "formal": 47228,
    "enrolment": 53893,
    "countedPct": 100.0,
    "winner": {
@@ -1886,17 +1935,16 @@
    "tcp": [
     {
      "party": "GRN",
-     "pct": 60.52
+     "pct": 60.37
     },
     {
      "party": "ALP",
-     "pct": 39.48
+     "pct": 39.63
     }
    ],
-   "margin": 10.52,
-   "provisional": [
-    "not yet declared"
-   ]
+   "margin": 10.37,
+   "dop": true,
+   "declared": "GRN"
   },
   {
    "name": "Oakleigh",
@@ -1926,7 +1974,8 @@
     }
    ],
    "margin": 2.25,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Ovens Valley",
@@ -1956,7 +2005,8 @@
     }
    ],
    "margin": 13.68,
-   "dop": true
+   "dop": true,
+   "declared": "NP"
   },
   {
    "name": "Pakenham",
@@ -1986,19 +2036,20 @@
     }
    ],
    "margin": 11.87,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Pascoe Vale",
    "fp": {
-    "alp": 22.6,
-    "coal": 19.0,
+    "alp": 22.5,
+    "coal": 19.2,
     "grn": 29.5,
     "ind": 0.0,
     "on": 12.6,
     "other": 16.2
    },
-   "formal": 44810,
+   "formal": 44831,
    "enrolment": 52169,
    "countedPct": 100.0,
    "winner": {
@@ -2008,17 +2059,16 @@
    "tcp": [
     {
      "party": "GRN",
-     "pct": 56.5
+     "pct": 65.08
     },
     {
-     "party": "ALP",
-     "pct": 43.5
+     "party": "LP",
+     "pct": 34.92
     }
    ],
-   "margin": 6.5,
-   "provisional": [
-    "not yet declared"
-   ]
+   "margin": 15.08,
+   "dop": true,
+   "declared": "GRN"
   },
   {
    "name": "Point Cook",
@@ -2048,7 +2098,8 @@
     }
    ],
    "margin": 5.48,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Polwarth",
@@ -2078,7 +2129,8 @@
     }
    ],
    "margin": 13.37,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Prahran",
@@ -2108,7 +2160,8 @@
     }
    ],
    "margin": 0.88,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Preston",
@@ -2138,7 +2191,8 @@
     }
    ],
    "margin": 11.34,
-   "dop": true
+   "dop": true,
+   "declared": "GRN"
   },
   {
    "name": "Richmond",
@@ -2168,7 +2222,8 @@
     }
    ],
    "margin": 16.55,
-   "dop": true
+   "dop": true,
+   "declared": "GRN"
   },
   {
    "name": "Ringwood",
@@ -2198,19 +2253,20 @@
     }
    ],
    "margin": 8.99,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Ripon",
    "fp": {
     "alp": 17.4,
-    "coal": 32.2,
+    "coal": 32.3,
     "grn": 9.8,
     "ind": 0.8,
     "on": 32.8,
     "other": 7.0
    },
-   "formal": 45847,
+   "formal": 45813,
    "enrolment": 54525,
    "countedPct": 100.0,
    "winner": {
@@ -2220,19 +2276,17 @@
    "tcp": [
     {
      "party": "LP",
-     "pct": 61.4
+     "pct": 57.61
     },
     {
      "party": "ON",
-     "pct": 38.6
+     "pct": 42.39
     }
    ],
-   "margin": 11.4,
-   "estimated": true,
+   "margin": 7.61,
+   "dop": true,
    "provisional": [
-    "2CP removed by the VEC (final two unclear until the distribution of preferences)",
-    "final two estimated from primaries (LP v ON) using the model's default flows",
-    "not yet declared"
+    "preferences distributed but not yet declared (the VEC may still recheck)"
    ]
   },
   {
@@ -2263,7 +2317,8 @@
     }
    ],
    "margin": 22.31,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Sandringham",
@@ -2324,7 +2379,8 @@
     }
    ],
    "margin": 14.38,
-   "dop": true
+   "dop": true,
+   "declared": "NP"
   },
   {
    "name": "South Barwon",
@@ -2354,7 +2410,8 @@
     }
    ],
    "margin": 7.86,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "South-West Coast",
@@ -2384,7 +2441,8 @@
     }
    ],
    "margin": 16.36,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "St Albans",
@@ -2414,7 +2472,8 @@
     }
    ],
    "margin": 1.0,
-   "dop": true
+   "dop": true,
+   "declared": "ALP"
   },
   {
    "name": "Sunbury",
@@ -2444,19 +2503,22 @@
     }
    ],
    "margin": 11.37,
-   "dop": true
+   "dop": true,
+   "provisional": [
+    "preferences distributed but not yet declared (the VEC may still recheck)"
+   ]
   },
   {
    "name": "Sydenham",
    "fp": {
-    "alp": 20.5,
+    "alp": 20.6,
     "coal": 28.7,
     "grn": 9.6,
-    "ind": 4.8,
+    "ind": 4.7,
     "on": 26.1,
     "other": 10.3
    },
-   "formal": 53011,
+   "formal": 52883,
    "enrolment": 64794,
    "countedPct": 100.0,
    "winner": {
@@ -2466,16 +2528,17 @@
    "tcp": [
     {
      "party": "LP",
-     "pct": 62.4
+     "pct": 62.39
     },
     {
      "party": "ALP",
-     "pct": 37.6
+     "pct": 37.61
     }
    ],
-   "margin": 12.4,
+   "margin": 12.39,
+   "dop": true,
    "provisional": [
-    "not yet declared"
+    "preferences distributed but not yet declared (the VEC may still recheck)"
    ]
   },
   {
@@ -2506,7 +2569,8 @@
     }
    ],
    "margin": 4.62,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Thomastown",
@@ -2536,7 +2600,8 @@
     }
    ],
    "margin": 4.1,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Warrandyte",
@@ -2597,7 +2662,8 @@
     }
    ],
    "margin": 5.04,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Werribee",
@@ -2627,7 +2693,8 @@
     }
    ],
    "margin": 7.48,
-   "dop": true
+   "dop": true,
+   "declared": "LP"
   },
   {
    "name": "Williamstown",
@@ -2657,7 +2724,8 @@
     }
    ],
    "margin": 7.03,
-   "dop": true
+   "dop": true,
+   "declared": "GRN"
   },
   {
    "name": "Yan Yean",
@@ -2669,7 +2737,7 @@
     "on": 29.1,
     "other": 6.9
    },
-   "formal": 49949,
+   "formal": 49965,
    "enrolment": 57294,
    "countedPct": 100.0,
    "winner": {
@@ -2679,16 +2747,17 @@
    "tcp": [
     {
      "party": "LP",
-     "pct": 63.86
+     "pct": 63.64
     },
     {
-     "party": "ALP",
-     "pct": 36.14
+     "party": "ON",
+     "pct": 36.36
     }
    ],
-   "margin": 13.86,
+   "margin": 13.64,
+   "dop": true,
    "provisional": [
-    "not yet declared"
+    "preferences distributed but not yet declared (the VEC may still recheck)"
    ]
   }
  ]

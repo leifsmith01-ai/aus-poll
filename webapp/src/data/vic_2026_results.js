@@ -4,7 +4,7 @@
 export const VIC_2026_RESULTS = {
  "election": "vic_2026",
  "date": "28 November 2026",
- "asAt": "2026-12-13T21:45:46+00:00",
+ "asAt": "2026-12-15T22:04:08+00:00",
  "final": false,
  "statewide_fp": {
   "alp": 17.9,
@@ -566,7 +566,10 @@ export const VIC_2026_RESULTS = {
     "ind": 4.1,
     "on": 18.5,
     "other": 6.4
-   }
+   },
+   "provisional": [
+    "preferences distributed but not yet declared (the VEC may still recheck)"
+   ]
   },
   {
    "name": "Dandenong",
@@ -577,14 +580,14 @@ export const VIC_2026_RESULTS = {
    "tcp": [
     {
      "party": "ALP",
-     "pct": 53.17
+     "pct": 53.22
     },
     {
      "party": "LP",
-     "pct": 46.83
+     "pct": 46.78
     }
    ],
-   "margin": 3.17,
+   "margin": 3.22,
    "fp": {
     "alp": 34.4,
     "coal": 25.5,
@@ -592,10 +595,7 @@ export const VIC_2026_RESULTS = {
     "ind": 1.6,
     "on": 17.1,
     "other": 6.8
-   },
-   "provisional": [
-    "not yet declared"
-   ]
+   }
   },
   {
    "name": "Eildon",
@@ -710,14 +710,14 @@ export const VIC_2026_RESULTS = {
    "tcp": [
     {
      "party": "NP",
-     "pct": 62.64
+     "pct": 62.63
     },
     {
      "party": "ON",
-     "pct": 37.36
+     "pct": 37.37
     }
    ],
-   "margin": 12.64,
+   "margin": 12.63,
    "fp": {
     "alp": 9.6,
     "coal": 43.4,
@@ -788,14 +788,14 @@ export const VIC_2026_RESULTS = {
    "tcp": [
     {
      "party": "LP",
-     "pct": 57.92
+     "pct": 55.59
     },
     {
-     "party": "ALP",
-     "pct": 42.08
+     "party": "GRN",
+     "pct": 44.41
     }
    ],
-   "margin": 7.92,
+   "margin": 5.59,
    "fp": {
     "alp": 19.1,
     "coal": 30.6,
@@ -803,10 +803,7 @@ export const VIC_2026_RESULTS = {
     "ind": 3.1,
     "on": 21.1,
     "other": 10.7
-   },
-   "provisional": [
-    "not yet declared"
-   ]
+   }
   },
   {
    "name": "Geelong",
@@ -1025,25 +1022,22 @@ export const VIC_2026_RESULTS = {
    "tcp": [
     {
      "party": "LP",
-     "pct": 58.73
+     "pct": 61.47
     },
     {
      "party": "ALP",
-     "pct": 41.27
+     "pct": 38.53
     }
    ],
-   "margin": 8.73,
+   "margin": 11.47,
    "fp": {
-    "alp": 21.2,
-    "coal": 32.4,
+    "alp": 21.3,
+    "coal": 32.5,
     "grn": 10.6,
     "ind": 2.8,
     "on": 24.5,
     "other": 8.4
-   },
-   "provisional": [
-    "not yet declared"
-   ]
+   }
   },
   {
    "name": "Kew",
@@ -1080,14 +1074,14 @@ export const VIC_2026_RESULTS = {
    "tcp": [
     {
      "party": "LP",
-     "pct": 56.18
+     "pct": 55.92
     },
     {
      "party": "ALP",
-     "pct": 43.82
+     "pct": 44.08
     }
    ],
-   "margin": 6.18,
+   "margin": 5.92,
    "fp": {
     "alp": 26.2,
     "coal": 27.4,
@@ -1097,7 +1091,7 @@ export const VIC_2026_RESULTS = {
     "other": 14.4
    },
    "provisional": [
-    "not yet declared"
+    "preferences distributed but not yet declared (the VEC may still recheck)"
    ]
   },
   {
@@ -1187,14 +1181,14 @@ export const VIC_2026_RESULTS = {
    "tcp": [
     {
      "party": "LP",
-     "pct": 61.0
+     "pct": 58.65
     },
     {
-     "party": "ALP",
-     "pct": 39.0
+     "party": "GRN",
+     "pct": 41.35
     }
    ],
-   "margin": 11.0,
+   "margin": 8.65,
    "fp": {
     "alp": 15.8,
     "coal": 33.1,
@@ -1202,10 +1196,7 @@ export const VIC_2026_RESULTS = {
     "ind": 5.1,
     "on": 22.1,
     "other": 9.1
-   },
-   "provisional": [
-    "not yet declared"
-   ]
+   }
   },
   {
    "name": "Malvern",
@@ -1268,16 +1259,16 @@ export const VIC_2026_RESULTS = {
    "tcp": [
     {
      "party": "LP",
-     "pct": 60.65
+     "pct": 60.67
     },
     {
      "party": "ON",
-     "pct": 39.35
+     "pct": 39.33
     }
    ],
-   "margin": 10.65,
+   "margin": 10.67,
    "fp": {
-    "alp": 19.7,
+    "alp": 19.6,
     "coal": 26.7,
     "grn": 11.3,
     "ind": 2.8,
@@ -1294,20 +1285,20 @@ export const VIC_2026_RESULTS = {
    "tcp": [
     {
      "party": "NP",
-     "pct": 56.96
+     "pct": 57.0
     },
     {
      "party": "ON",
-     "pct": 43.04
+     "pct": 43.0
     }
    ],
-   "margin": 6.96,
+   "margin": 7.0,
    "fp": {
     "alp": 6.2,
-    "coal": 43.0,
+    "coal": 43.1,
     "grn": 7.5,
     "ind": 0.0,
-    "on": 39.0,
+    "on": 38.9,
     "other": 4.3
    }
   },
@@ -1632,25 +1623,22 @@ export const VIC_2026_RESULTS = {
    "tcp": [
     {
      "party": "GRN",
-     "pct": 60.52
+     "pct": 60.37
     },
     {
      "party": "ALP",
-     "pct": 39.48
+     "pct": 39.63
     }
    ],
-   "margin": 10.52,
+   "margin": 10.37,
    "fp": {
     "alp": 23.0,
     "coal": 15.9,
     "grn": 36.9,
     "ind": 0.8,
     "on": 6.3,
-    "other": 17.1
-   },
-   "provisional": [
-    "not yet declared"
-   ]
+    "other": 17.0
+   }
   },
   {
    "name": "Oakleigh",
@@ -1739,25 +1727,22 @@ export const VIC_2026_RESULTS = {
    "tcp": [
     {
      "party": "GRN",
-     "pct": 56.5
+     "pct": 65.08
     },
     {
-     "party": "ALP",
-     "pct": 43.5
+     "party": "LP",
+     "pct": 34.92
     }
    ],
-   "margin": 6.5,
+   "margin": 15.08,
    "fp": {
-    "alp": 22.6,
-    "coal": 19.0,
+    "alp": 22.5,
+    "coal": 19.2,
     "grn": 29.5,
     "ind": 0.0,
     "on": 12.6,
     "other": 16.2
-   },
-   "provisional": [
-    "not yet declared"
-   ]
+   }
   },
   {
    "name": "Point Cook",
@@ -1924,28 +1909,25 @@ export const VIC_2026_RESULTS = {
    "tcp": [
     {
      "party": "LP",
-     "pct": 61.4
+     "pct": 57.61
     },
     {
      "party": "ON",
-     "pct": 38.6
+     "pct": 42.39
     }
    ],
-   "margin": 11.4,
+   "margin": 7.61,
    "fp": {
     "alp": 17.4,
-    "coal": 32.2,
+    "coal": 32.3,
     "grn": 9.8,
     "ind": 0.8,
     "on": 32.8,
     "other": 7.0
    },
    "provisional": [
-    "2CP removed by the VEC (final two unclear until the distribution of preferences)",
-    "final two estimated from primaries (LP v ON) using the model's default flows",
-    "not yet declared"
-   ],
-   "estimated": true
+    "preferences distributed but not yet declared (the VEC may still recheck)"
+   ]
   },
   {
    "name": "Rowville",
@@ -2127,7 +2109,10 @@ export const VIC_2026_RESULTS = {
     "ind": 1.0,
     "on": 30.6,
     "other": 11.4
-   }
+   },
+   "provisional": [
+    "preferences distributed but not yet declared (the VEC may still recheck)"
+   ]
   },
   {
    "name": "Sydenham",
@@ -2138,24 +2123,24 @@ export const VIC_2026_RESULTS = {
    "tcp": [
     {
      "party": "LP",
-     "pct": 62.4
+     "pct": 62.39
     },
     {
      "party": "ALP",
-     "pct": 37.6
+     "pct": 37.61
     }
    ],
-   "margin": 12.4,
+   "margin": 12.39,
    "fp": {
-    "alp": 20.5,
+    "alp": 20.6,
     "coal": 28.7,
     "grn": 9.6,
-    "ind": 4.8,
+    "ind": 4.7,
     "on": 26.1,
     "other": 10.3
    },
    "provisional": [
-    "not yet declared"
+    "preferences distributed but not yet declared (the VEC may still recheck)"
    ]
   },
   {
@@ -2323,14 +2308,14 @@ export const VIC_2026_RESULTS = {
    "tcp": [
     {
      "party": "LP",
-     "pct": 63.86
+     "pct": 63.64
     },
     {
-     "party": "ALP",
-     "pct": 36.14
+     "party": "ON",
+     "pct": 36.36
     }
    ],
-   "margin": 13.86,
+   "margin": 13.64,
    "fp": {
     "alp": 18.9,
     "coal": 35.2,
@@ -2340,7 +2325,7 @@ export const VIC_2026_RESULTS = {
     "other": 6.9
    },
    "provisional": [
-    "not yet declared"
+    "preferences distributed but not yet declared (the VEC may still recheck)"
    ]
   }
  ]
