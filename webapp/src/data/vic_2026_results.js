@@ -4,8 +4,8 @@
 export const VIC_2026_RESULTS = {
  "election": "vic_2026",
  "date": "28 November 2026",
- "asAt": "2026-12-15T22:04:08+00:00",
- "final": false,
+ "asAt": "2026-12-17T21:02:51+00:00",
+ "final": true,
  "statewide_fp": {
   "alp": 17.9,
   "coal": 35.3,
@@ -566,10 +566,7 @@ export const VIC_2026_RESULTS = {
     "ind": 4.1,
     "on": 18.5,
     "other": 6.4
-   },
-   "provisional": [
-    "preferences distributed but not yet declared (the VEC may still recheck)"
-   ]
+   }
   },
   {
    "name": "Dandenong",
@@ -1089,10 +1086,7 @@ export const VIC_2026_RESULTS = {
     "ind": 0.0,
     "on": 21.3,
     "other": 14.4
-   },
-   "provisional": [
-    "preferences distributed but not yet declared (the VEC may still recheck)"
-   ]
+   }
   },
   {
    "name": "Lara",
@@ -1924,10 +1918,7 @@ export const VIC_2026_RESULTS = {
     "ind": 0.8,
     "on": 32.8,
     "other": 7.0
-   },
-   "provisional": [
-    "preferences distributed but not yet declared (the VEC may still recheck)"
-   ]
+   }
   },
   {
    "name": "Rowville",
@@ -2109,10 +2100,7 @@ export const VIC_2026_RESULTS = {
     "ind": 1.0,
     "on": 30.6,
     "other": 11.4
-   },
-   "provisional": [
-    "preferences distributed but not yet declared (the VEC may still recheck)"
-   ]
+   }
   },
   {
    "name": "Sydenham",
@@ -2138,10 +2126,7 @@ export const VIC_2026_RESULTS = {
     "ind": 4.7,
     "on": 26.1,
     "other": 10.3
-   },
-   "provisional": [
-    "preferences distributed but not yet declared (the VEC may still recheck)"
-   ]
+   }
   },
   {
    "name": "Tarneit",
@@ -2323,10 +2308,7 @@ export const VIC_2026_RESULTS = {
     "ind": 0.0,
     "on": 29.1,
     "other": 6.9
-   },
-   "provisional": [
-    "preferences distributed but not yet declared (the VEC may still recheck)"
-   ]
+   }
   }
  ]
 };

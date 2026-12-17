@@ -2,8 +2,8 @@
  "election": "vic_2026",
  "date": "28 November 2026",
  "source": "Victorian Electoral Commission results website, \u00a9 Victorian Electoral Commission, CC BY 4.0",
- "asAt": "2026-12-15T22:04:08+00:00",
- "final": false,
+ "asAt": "2026-12-17T21:02:51+00:00",
+ "final": true,
  "statewide_fp": {
   "alp": 17.9,
   "coal": 35.3,
@@ -669,9 +669,7 @@
    ],
    "margin": 14.37,
    "dop": true,
-   "provisional": [
-    "preferences distributed but not yet declared (the VEC may still recheck)"
-   ]
+   "declared": "LP"
   },
   {
    "name": "Dandenong",
@@ -1291,9 +1289,7 @@
    ],
    "margin": 5.92,
    "dop": true,
-   "provisional": [
-    "preferences distributed but not yet declared (the VEC may still recheck)"
-   ]
+   "declared": "LP"
   },
   {
    "name": "Lara",
@@ -1615,7 +1611,7 @@
     "on": 13.9,
     "other": 7.5
    },
-   "formal": 48417,
+   "formal": 48430,
    "enrolment": 54102,
    "countedPct": 100.0,
    "winner": {
@@ -2285,9 +2281,7 @@
    ],
    "margin": 7.61,
    "dop": true,
-   "provisional": [
-    "preferences distributed but not yet declared (the VEC may still recheck)"
-   ]
+   "declared": "LP"
   },
   {
    "name": "Rowville",
@@ -2504,9 +2498,7 @@
    ],
    "margin": 11.37,
    "dop": true,
-   "provisional": [
-    "preferences distributed but not yet declared (the VEC may still recheck)"
-   ]
+   "declared": "LP"
   },
   {
    "name": "Sydenham",
@@ -2537,9 +2529,7 @@
    ],
    "margin": 12.39,
    "dop": true,
-   "provisional": [
-    "preferences distributed but not yet declared (the VEC may still recheck)"
-   ]
+   "declared": "LP"
   },
   {
    "name": "Tarneit",
@@ -2756,9 +2746,7 @@
    ],
    "margin": 13.64,
    "dop": true,
-   "provisional": [
-    "preferences distributed but not yet declared (the VEC may still recheck)"
-   ]
+   "declared": "LP"
   }
  ]
 }
