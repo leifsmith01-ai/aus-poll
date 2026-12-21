@@ -1,7 +1,7 @@
 {
   "source": "BludgerTrack (pollbludger.net)",
   "url": "https://www.pollbludger.net/fed2028/bludgertrack/xml/current.xml",
-  "retrieved": "2026-12-14",
+  "retrieved": "2026-12-21",
   "note": "NAT scope polls only. tpp=null means not reported by pollster. n=sample size (approx for some pollsters).",
   "polls": [
     {
@@ -3067,6 +3067,18 @@
       "teal": 0.0,
       "tpp": 49.0,
       "n": 2714
+    },
+    {
+      "scope": "NAT",
+      "pollster": "YouGov",
+      "date": "2026-12-15",
+      "alp": 23.0,
+      "coal": 24.0,
+      "grn": 16.0,
+      "on": 27.0,
+      "teal": 0.0,
+      "tpp": 49.0,
+      "n": 1555
     }
   ]
 }
