@@ -2,13 +2,13 @@
   "source": "smarkets",
   "national": {
     "coalition_majority": {
-      "decimal_odds": 1.78,
-      "implied_prob": 0.5611
+      "decimal_odds": 1.8,
+      "implied_prob": 0.5564
     },
     "alp_majority": {
-      "decimal_odds": 2.82,
-      "implied_prob": 0.3546,
-      "implied_2pp": 49.44
+      "decimal_odds": 2.79,
+      "implied_prob": 0.3591,
+      "implied_2pp": 49.46
     }
   },
   "seats": {},
@@ -134,7 +134,7 @@
     }
   },
   "national_market_name": "Party to Provide the Next Prime Minister of Australia",
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "sigma_per_seat": 2.5,
   "sigma_national": 1.5
 }
